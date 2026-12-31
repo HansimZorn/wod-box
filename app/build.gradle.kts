@@ -10,6 +10,11 @@ room3 {
     schemaDirectory("$projectDir/schemas")
 }
 
+// Die GitHub Action setzt die Version aus dem Tag: v1.2.0 wird 1.2.0 und versionCode 10200.
+val appVersion = providers.gradleProperty("appVersion").getOrElse("0.5.0")
+val (major, minor, patch) = appVersion.split('.').map { it.toInt() }
+require(minor < 100 && patch < 100) { "Version $appVersion passt nicht in den versionCode" }
+
 android {
     namespace = "com.hansimzorn.wodbox"
     // Android 17; Compose 1.13 verlangt mindestens die Zwischenversion 37.1.
@@ -19,10 +24,21 @@ android {
         applicationId = "com.hansimzorn.wodbox"
         minSdk = 31
         targetSdk = 37
-        versionCode = 7
-        versionName = "0.4.0"
+        versionCode = major * 10_000 + minor * 100 + patch
+        versionName = appVersion
+    }
+    // Schlüssel nur in der GitHub Action; ohne ihn entsteht eine unsignierte APK.
+    val keystore = providers.environmentVariable("KEYSTORE_FILE").orNull
+    if (keystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = providers.environmentVariable("KEYSTORE_PASSWORD").get()
+            keyAlias = "wodbox"
+            keyPassword = storePassword
+        }
     }
     buildTypes {
+        release { signingConfig = signingConfigs.findByName("release") }
         debug {
             // Testversion liegt als eigene App neben der echten.
             applicationIdSuffix = ".debug"

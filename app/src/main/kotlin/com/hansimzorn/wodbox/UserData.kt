@@ -54,6 +54,7 @@ data class UserState(
 
 private const val MY_EQUIPMENT = "my_equipment"
 private const val TIMER = "timer"
+private const val LAST_UPDATE_CHECK = "last_update_check"
 
 @Dao
 interface UserDao {
@@ -139,6 +140,10 @@ interface UserDao {
         addResults(plan.results)
         plan.equipment?.let { saveMyEquipment(it) }
     }
+
+    suspend fun lastUpdateCheck(): Long? = setting(LAST_UPDATE_CHECK).first()?.toLongOrNull()
+
+    suspend fun saveUpdateCheck(at: Long) = saveSetting(Setting(LAST_UPDATE_CHECK, at.toString()))
 
     suspend fun loadTimer(): TimerRun? = setting(TIMER).first()?.let { wodJson.decodeFromString<TimerRun>(it) }
 

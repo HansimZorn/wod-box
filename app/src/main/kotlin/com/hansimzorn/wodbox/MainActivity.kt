@@ -2,6 +2,7 @@ package com.hansimzorn.wodbox
 
 import android.app.Application
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.media.AudioManager
 import android.net.Uri
 import android.os.Bundle
@@ -82,6 +83,48 @@ class WodBoxApp : Application() {
         userData.dao().applyImport(plan)
         import.value = ImportState.Message("Fertig, es ist alles da.")
     }
+
+    private val updater by lazy { Updater(this) }
+    val update = MutableStateFlow<UpdateState?>(null)
+
+    /** Die Testversion hat eine andere Signatur und bekommt keine Updates. */
+    val isTestVersion get() = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+
+    /** Von selbst höchstens einmal täglich und ohne Netz still; auf Knopfdruck immer mit Antwort. */
+    fun checkForUpdate(manual: Boolean) = scope.launch {
+        val dao = userData.dao()
+        val now = System.currentTimeMillis()
+        if (!manual && (isTestVersion || update.value != null || !isUpdateCheckDue(dao.lastUpdateCheck(), now))) return@launch
+        try {
+            val info = withContext(Dispatchers.IO) {
+                updater.cleanUp()
+                updater.check()
+            }
+            dao.saveUpdateCheck(now)
+            if (info != null) update.value = UpdateState.Available(info)
+            else if (manual) update.value = UpdateState.Message("Du hast die neueste Version.")
+        } catch (_: IOException) {
+            if (manual) update.value = UpdateState.Message("GitHub ist gerade nicht erreichbar. Prüfe deine Internetverbindung.")
+        }
+    }
+
+    fun loadUpdate(info: UpdateInfo) = scope.launch {
+        if (!packageManager.canRequestPackageInstalls()) {
+            update.value = UpdateState.NeedsPermission(info)
+            return@launch
+        }
+        update.value = UpdateState.Loading(0)
+        try {
+            withContext(Dispatchers.IO) {
+                updater.download(info) { update.value = UpdateState.Loading(it) }
+                updater.install()
+            }
+        } catch (e: UpdateException) {
+            update.value = UpdateState.Message(e.message!!)
+        } catch (_: IOException) {
+            update.value = UpdateState.Message("Der Download wurde unterbrochen. Versuch es später noch einmal.")
+        }
+    }
 }
 
 private const val UNREADABLE = "Die Datei ließ sich nicht öffnen."
@@ -95,6 +138,11 @@ class MainActivity : ComponentActivity() {
         // Nicht nach dem Drehen und nicht aus der App-Übersicht: Da wäre es dieselbe Datei noch einmal.
         if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) openFile(intent)
         setContent { WodBoxTheme { WodBox(app) } }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        (application as WodBoxApp).checkForUpdate(manual = false)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -121,6 +169,7 @@ private fun WodBox(app: WodBoxApp) {
     }.collectAsState(null as UserState?)
     val timer by app.timer.collectAsState()
     val import by app.import.collectAsState()
+    val update by app.update.collectAsState()
     val picker = rememberLauncherForActivityResult(OpenDocument()) { uri -> if (uri != null) app.openImport(uri) }
     // Alle Dateitypen, weil manche Apps JSON mit falschem Typ ablegen und Android sie sonst ausgraut.
     val pickImport = { picker.launch(arrayOf("*/*")) }
@@ -133,6 +182,10 @@ private fun WodBox(app: WodBoxApp) {
 
     Surface(Modifier.fillMaxSize()) {
         import?.let { ImportDialog(it, app::confirmImport, onClose = { app.import.value = null }) }
+        // Während eines Workouts stört kein Update.
+        if (timer == null) {
+            update?.let { UpdateDialog(it, onLoad = app::loadUpdate, onClose = { app.update.value = null }) }
+        }
         val user = user ?: return@Surface
         val catalog = remember(user) { app.catalog.personalized(user) }
         val run = timer
@@ -192,7 +245,12 @@ private fun WodBox(app: WodBoxApp) {
                 )
             }
 
-            settings -> SettingsScreen(app.catalog, user, onImport = pickImport, onBack = { settings = false })
+            settings -> SettingsScreen(
+                app.catalog, user,
+                onImport = pickImport,
+                onCheckUpdate = if (app.isTestVersion) null else fun() { app.checkForUpdate(manual = true) },
+                onBack = { settings = false },
+            )
 
             else -> ListScreen(
                 catalog, user, filter, listState,

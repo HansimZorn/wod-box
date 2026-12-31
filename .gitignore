@@ -22,3 +22,6 @@ build/
 *.apk
 *.aab
 .DS_Store
+
+# Ausgabe von scripts/release.sh
+dist/

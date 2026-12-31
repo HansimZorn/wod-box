@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -23,6 +24,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -30,6 +32,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -39,6 +42,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import java.io.File
 import java.io.IOException
 import java.time.LocalDate
@@ -76,7 +80,14 @@ private fun Context.save(uri: Uri, text: String) {
 }
 
 @Composable
-fun SettingsScreen(catalog: Catalog, user: UserState, onImport: () -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(
+    catalog: Catalog,
+    user: UserState,
+    onImport: () -> Unit,
+    /** null in der Testversion, die keine Updates bekommt. */
+    onCheckUpdate: (() -> Unit)?,
+    onBack: () -> Unit,
+) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
     fun content(backup: Boolean) = if (backup) exportBackup(catalog, user) else exportShare(catalog, user)
@@ -90,7 +101,7 @@ fun SettingsScreen(catalog: Catalog, user: UserState, onImport: () -> Unit, onBa
         saver.launch(fileName(backup))
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).windowInsetsPadding(WindowInsets.safeDrawing)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).windowInsetsPadding(WindowInsets.safeDrawing).padding(bottom = 24.dp)) {
         IconButton(onBack, Modifier.padding(4.dp)) { Icon(painterResource(R.drawable.ic_back), "Zurück") }
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Einstellungen", Modifier.semantics { heading() }, style = MaterialTheme.typography.displaySmall)
@@ -112,6 +123,12 @@ fun SettingsScreen(catalog: Catalog, user: UserState, onImport: () -> Unit, onBa
             Heading("Importieren")
             Explanation("Eine Datei von einem anderen Handy übernehmen. Was du schon hast, bleibt unverändert.")
             WideButton("Datei wählen", onClick = onImport)
+
+            Heading("Version")
+            val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+            Explanation("WOD Box $version")
+            if (onCheckUpdate == null) Explanation("Das ist eine Testversion. Sie aktualisiert sich nicht selbst.")
+            else WideButton("Nach Updates suchen", onClick = onCheckUpdate)
         }
     }
 }
@@ -154,5 +171,49 @@ fun ImportDialog(state: ImportState, onConfirm: (ImportPlan) -> Unit, onClose: (
             if (plan != null) TextButton({ onConfirm(plan) }) { Text("Importieren") } else TextButton(onClose) { Text("OK") }
         },
         dismissButton = { if (plan != null) TextButton(onClose) { Text("Abbrechen") } },
+    )
+}
+
+@Composable
+fun UpdateDialog(state: UpdateState, onLoad: (UpdateInfo) -> Unit, onClose: () -> Unit) {
+    val context = LocalContext.current
+    AlertDialog(
+        // Ein laufender Download soll nicht durch Danebentippen verschwinden.
+        onDismissRequest = { if (state !is UpdateState.Loading) onClose() },
+        title = { Text(if (state is UpdateState.Available) "Version ${state.info.versionName} ist da" else "Update") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                when (state) {
+                    is UpdateState.Available -> Explanation(state.info.changes)
+                    is UpdateState.Loading -> {
+                        Explanation("Wird geladen und geprüft: ${state.percent} %")
+                        LinearProgressIndicator({ state.percent / 100f }, Modifier.fillMaxWidth())
+                    }
+                    is UpdateState.Message -> Explanation(state.text)
+                    is UpdateState.NeedsPermission -> {
+                        Explanation("Android lässt die WOD Box noch keine Updates installieren. So erlaubst du es:")
+                        Explanation("1. Tippe auf „Einstellung öffnen“.\n2. Schalte „Dieser Quelle vertrauen“ ein.\n3. Geh zurück und tippe auf „Weiter“.")
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            when (state) {
+                is UpdateState.Available -> TextButton({ onLoad(state.info) }) { Text("Jetzt laden") }
+                is UpdateState.NeedsPermission -> TextButton({ onLoad(state.info) }) { Text("Weiter") }
+                is UpdateState.Message -> TextButton(onClose) { Text("OK") }
+                is UpdateState.Loading -> Unit
+            }
+        },
+        dismissButton = {
+            when (state) {
+                is UpdateState.Available -> TextButton(onClose) { Text("Später") }
+                is UpdateState.NeedsPermission -> TextButton({
+                    val settings = Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES
+                    context.startActivity(Intent(settings, "package:${context.packageName}".toUri()))
+                }) { Text("Einstellung öffnen") }
+                else -> Unit
+            }
+        },
     )
 }

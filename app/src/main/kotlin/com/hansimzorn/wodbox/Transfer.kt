@@ -60,16 +60,22 @@ private fun export(
     )
 }
 
-fun readLimited(input: InputStream): String {
-    val buffer = ByteArray(MAX_IMPORT_BYTES + 1)
+/** Liest höchstens [max] Bytes. InputStream.readNBytes gibt es erst ab Android 13. */
+fun InputStream.readAtMost(max: Int): ByteArray {
+    val buffer = ByteArray(max)
     var size = 0
-    while (size < buffer.size) {
-        val read = input.read(buffer, size, buffer.size - size)
+    while (size < max) {
+        val read = read(buffer, size, max - size)
         if (read < 0) break
         size += read
     }
-    if (size > MAX_IMPORT_BYTES) throw ImportException("Die Datei ist größer als 5 MB und wird nicht importiert.")
-    return String(buffer, 0, size, Charsets.UTF_8)
+    return buffer.copyOf(size)
+}
+
+fun readLimited(input: InputStream): String {
+    val bytes = input.readAtMost(MAX_IMPORT_BYTES + 1)
+    if (bytes.size > MAX_IMPORT_BYTES) throw ImportException("Die Datei ist größer als 5 MB und wird nicht importiert.")
+    return bytes.decodeToString()
 }
 
 /** Prüft eine fremde Datei vollständig. Wirft [ImportException], bevor irgendetwas gespeichert ist. */
