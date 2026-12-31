@@ -5,6 +5,8 @@ import androidx.room3.AutoMigration
 import androidx.room3.Dao
 import androidx.room3.Database
 import androidx.room3.Entity
+import androidx.room3.Insert
+import androidx.room3.OnConflictStrategy
 import androidx.room3.PrimaryKey
 import androidx.room3.Query
 import androidx.room3.Room
@@ -15,6 +17,7 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.serialization.Serializable
 
 @Entity
 data class Setting(@PrimaryKey val key: String, val value: String)
@@ -28,6 +31,7 @@ data class StoredWod(@PrimaryKey val id: String, val json: String)
 
 /** Entweder [seconds] oder [rounds] und [reps]. [date] als ISO-Datum, damit es sich sortieren lässt. */
 @Entity
+@Serializable
 data class WorkoutResult(
     @PrimaryKey val id: String,
     val wodId: String,
@@ -44,6 +48,8 @@ data class UserState(
     val favorites: Set<String> = emptySet(),
     val wods: List<Wod> = emptyList(),
     val results: List<WorkoutResult> = emptyList(),
+    /** false, solange die Frage nach dem Equipment noch nicht beantwortet ist. */
+    val asked: Boolean = true,
 )
 
 private const val MY_EQUIPMENT = "my_equipment"
@@ -90,17 +96,15 @@ interface UserDao {
     @Query("DELETE FROM WorkoutResult WHERE wodId = :wodId")
     suspend fun deleteResultsOf(wodId: String)
 
-    /** null, solange die Frage nach dem Equipment noch nicht beantwortet ist. */
-    fun userState(): Flow<UserState?> =
+    fun userState(): Flow<UserState> =
         combine(setting(MY_EQUIPMENT), favorites(), storedWods(), results()) { equipment, favorites, wods, results ->
-            equipment?.let { ids ->
-                UserState(
-                    ids.split(',').filter { it.isNotEmpty() }.toSet(),
-                    favorites.toSet(),
-                    wods.map { wodJson.decodeFromString<Wod>(it.json) },
-                    results,
-                )
-            }
+            UserState(
+                equipment.orEmpty().split(',').filter { it.isNotEmpty() }.toSet(),
+                favorites.toSet(),
+                wods.map { wodJson.decodeFromString<Wod>(it.json) },
+                results,
+                asked = equipment != null,
+            )
         }
 
     suspend fun saveMyEquipment(ids: Set<String>) = saveSetting(Setting(MY_EQUIPMENT, ids.joinToString(",")))
@@ -116,6 +120,24 @@ interface UserDao {
         deleteFavorite(id)
         deleteResultsOf(id)
         deleteStoredWod(id)
+    }
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun addFavorites(favorites: List<Favorite>)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun addStoredWods(wods: List<StoredWod>)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun addResults(results: List<WorkoutResult>)
+
+    /** Ergänzt nur. Selbst wenn sich seit der Vorschau etwas geändert hat, gewinnt das Vorhandene. */
+    @Transaction
+    suspend fun applyImport(plan: ImportPlan) {
+        addStoredWods(plan.wods.map { StoredWod(it.id, wodJson.encodeToString(it)) })
+        addFavorites(plan.favorites.map(::Favorite))
+        addResults(plan.results)
+        plan.equipment?.let { saveMyEquipment(it) }
     }
 
     suspend fun loadTimer(): TimerRun? = setting(TIMER).first()?.let { wodJson.decodeFromString<TimerRun>(it) }

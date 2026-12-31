@@ -21,13 +21,13 @@ class UserDataTest {
     @Test
     fun `Equipment ist vor der ersten Auswahl unbekannt und danach dauerhaft gespeichert`() = runBlocking {
         val first = open()
-        assertEquals(null, first.dao().userState().first()?.equipment)
+        assertEquals(UserState(emptySet(), asked = false), first.dao().userState().first())
 
         first.dao().saveMyEquipment(setOf("kettlebell", "running"))
         first.close()
 
         val second = open()
-        assertEquals(setOf("kettlebell", "running"), second.dao().userState().first()?.equipment)
+        assertEquals(setOf("kettlebell", "running"), second.dao().userState().first().equipment)
         second.close()
     }
 
@@ -36,7 +36,7 @@ class UserDataTest {
         val db = open()
         db.dao().saveMyEquipment(setOf("box"))
         db.dao().saveMyEquipment(emptySet())
-        assertEquals(emptySet<String>(), db.dao().userState().first()?.equipment)
+        assertEquals(emptySet<String>(), db.dao().userState().first().equipment)
         db.close()
     }
 
@@ -83,7 +83,7 @@ class UserDataTest {
         val db = open()
         assertEquals(UserState(setOf("kettlebell", "box")), db.dao().userState().first())
         db.dao().setFavorite("fran", true)
-        assertEquals(setOf("fran"), db.dao().userState().first()?.favorites)
+        assertEquals(setOf("fran"), db.dao().userState().first().favorites)
         db.close()
     }
 }

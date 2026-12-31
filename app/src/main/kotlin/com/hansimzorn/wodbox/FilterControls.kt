@@ -56,6 +56,7 @@ fun MainFilters(
     onFilter: (Filter) -> Unit,
     onEditEquipment: () -> Unit,
     onCreate: () -> Unit,
+    onSettings: () -> Unit,
 ) = Column {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(
@@ -73,7 +74,8 @@ fun MainFilters(
                 EquipmentIcons(mine)
             }
         }
-        IconButton(onCreate, Modifier.padding(end = 4.dp)) { Icon(painterResource(R.drawable.ic_add), "Eigenes WOD anlegen") }
+        IconButton(onCreate) { Icon(painterResource(R.drawable.ic_add), "Eigenes WOD anlegen") }
+        IconButton(onSettings, Modifier.padding(end = 4.dp)) { Icon(painterResource(R.drawable.ic_settings), "Einstellungen") }
     }
     FlowRow(
         Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),

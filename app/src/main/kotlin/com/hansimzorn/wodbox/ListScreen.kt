@@ -53,6 +53,7 @@ fun ListScreen(
     onFilter: (Filter) -> Unit,
     onEditEquipment: () -> Unit,
     onCreate: () -> Unit,
+    onSettings: () -> Unit,
     onFavorite: (Wod, Boolean) -> Unit,
     onOpen: (Wod) -> Unit,
 ) {
@@ -68,6 +69,7 @@ fun ListScreen(
             },
             onEditEquipment,
             onCreate,
+            onSettings,
         )
     }
 

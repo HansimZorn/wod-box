@@ -65,6 +65,10 @@ class LayoutTest {
         rule.onNodeWithText("Weniger").performScrollTo().performClick()
         inspect("$variant-null")
         rule.onNodeWithText("Filter zurücksetzen").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Einstellungen").performSemanticsAction(SemanticsActions.OnClick)
+        inspect("$variant-einstellungen")
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
         rule.onNodeWithText("Mein Equipment").performClick()
         inspect("$variant-equipment")
         rule.onNodeWithText("WODs anzeigen", substring = true).performClick()

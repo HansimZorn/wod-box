@@ -42,7 +42,7 @@ fun equipmentIcon(id: String): Int = when (id) {
     "bench" -> R.drawable.eq_bench
     "rope" -> R.drawable.eq_rope
     "vest" -> R.drawable.eq_vest
-    else -> error("Kein Symbol für Equipment $id")
+    else -> R.drawable.eq_unknown // Gerät aus einem neueren Katalog, per Import
 }
 
 /** Symbol in Texthöhe, wächst mit der Schriftgröße. */

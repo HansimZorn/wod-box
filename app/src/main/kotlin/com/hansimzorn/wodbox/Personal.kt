@@ -3,7 +3,8 @@ package com.hansimzorn.wodbox
 /** Katalog samt eigener WODs; wo es eigene Zeiten gibt, zählt deren Median statt des Katalogwerts. */
 fun Catalog.personalized(user: UserState): Catalog {
     val seconds = user.results.filter { it.seconds != null }.groupBy({ it.wodId }, { it.seconds!! })
-    return copy(wods = (wods + user.wods).map { wod ->
+    // Importierte Katalog-WODs weichen, sobald der eigene Katalog sie kennt.
+    return copy(wods = (wods + user.wods).distinctBy { it.id }.map { wod ->
         val mine = seconds[wod.id]
         if (mine == null || wod.durationMin != null) wod
         else wod.copy(time = wod.time.copy(typicalMin = median(mine) / 60, confidence = null))

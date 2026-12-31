@@ -102,8 +102,8 @@ fun DetailScreen(
                     if (results.isNotEmpty()) Section("Meine Ergebnisse") { Results(results, onDeleteResult) }
                     Section("Equipment") {
                         if (wod.equipment.isEmpty()) Body("Kein Equipment nötig")
-                        wod.equipment.forEach { EquipmentLine(it, names.getValue(it)) }
-                        wod.optionalEquipment.forEach { EquipmentLine(it, "${names.getValue(it)} (optional)") }
+                        wod.equipment.forEach { EquipmentLine(it, names[it] ?: it) }
+                        wod.optionalEquipment.forEach { EquipmentLine(it, "${names[it] ?: it} (optional)") }
                     }
                     Section("Dauer") { TimeDetails(wod, results.count { it.seconds != null }) }
                     Spacer(Modifier.height(24.dp))

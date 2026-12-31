@@ -18,6 +18,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +33,7 @@ import androidx.compose.ui.unit.dp
 
 /** [current] ist null beim ersten Start. */
 @Composable
-fun EquipmentScreen(catalog: Catalog, current: Set<String>?, onDone: (Set<String>) -> Unit) {
+fun EquipmentScreen(catalog: Catalog, current: Set<String>?, onImport: () -> Unit, onDone: (Set<String>) -> Unit) {
     var chosen by rememberSaveable { mutableStateOf(current.orEmpty()) }
     BackHandler(enabled = current != null) { onDone(chosen) }
 
@@ -48,6 +49,9 @@ fun EquipmentScreen(catalog: Catalog, current: Set<String>?, onDone: (Set<String
                 Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp),
                 style = MaterialTheme.typography.bodyLarge,
             )
+            if (current == null) {
+                TextButton(onImport, Modifier.padding(horizontal = 4.dp)) { Text("Sicherung einspielen") }
+            }
             catalog.equipment.forEach { item ->
                 Row(
                     Modifier

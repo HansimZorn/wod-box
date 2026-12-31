@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -44,7 +45,7 @@ class TrainingTest {
     val rule = createAndroidComposeRule<MainActivity>()
 
     private val dao get() = (rule.activity.application as WodBoxApp).userData.dao()
-    private fun user() = runBlocking { dao.userState().first()!! }
+    private fun user() = runBlocking { dao.userState().first() }
 
     private fun awaitText(text: String) = rule.waitUntilAtLeastOneExists(hasText(text), 5_000)
 
@@ -73,7 +74,9 @@ class TrainingTest {
     fun `Stern im Workout setzt und loescht den Favoriten`() {
         open("Fran")
         rule.onNodeWithContentDescription("Favorit").performClick()
-        rule.waitUntil(5_000) { user().favorites == setOf("fran") }
+        // Auf die Anzeige warten: Sie folgt der Datenbank mit kleinem Abstand.
+        rule.waitUntilAtLeastOneExists(hasContentDescription("Favorit") and isOn(), 5_000)
+        assertEquals(setOf("fran"), user().favorites)
         rule.onNodeWithContentDescription("Favorit").performClick()
         rule.waitUntil(5_000) { user().favorites.isEmpty() }
     }
