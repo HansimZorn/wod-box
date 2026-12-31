@@ -23,6 +23,9 @@ private val LightColors = lightColorScheme(
     background = Chalk, onBackground = Ink,
     surface = Chalk, onSurface = Ink,
     onSurfaceVariant = Color(0xFF465158),
+    secondaryContainer = Ink, onSecondaryContainer = Color.White,
+    surfaceContainer = Color.White, surfaceContainerHighest = Color(0xFFDFE4E7),
+    outline = Color(0xFF6B777E),
     outlineVariant = Color(0xFFC3CBD0),
 )
 
@@ -31,6 +34,9 @@ private val DarkColors = darkColorScheme(
     background = Rubber, onBackground = Chalk,
     surface = Rubber, onSurface = Chalk,
     onSurfaceVariant = Color(0xFFB9C3C9),
+    secondaryContainer = Chalk, onSecondaryContainer = Ink,
+    surfaceContainer = Color(0xFF262C31), surfaceContainerHighest = Color(0xFF333B41),
+    outline = Color(0xFF8C989F),
     outlineVariant = Color(0xFF3D474E),
 )
 

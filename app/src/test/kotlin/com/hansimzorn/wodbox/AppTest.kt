@@ -1,5 +1,6 @@
 package com.hansimzorn.wodbox
 
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -17,19 +18,29 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
+@OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 class AppTest {
-    @get:Rule
+    @get:Rule(order = 0)
+    val equipment = MyEquipmentRule()
+
+    @get:Rule(order = 1)
     val rule = createAndroidComposeRule<MainActivity>()
 
-    private fun open(name: String) {
+    private fun scrollTo(name: String) {
+        rule.waitUntilAtLeastOneExists(hasScrollToNodeAction(), 5_000)
         rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(name))
+    }
+
+    private fun open(name: String) {
+        scrollTo(name)
         rule.onNodeWithText(name).performClick()
         rule.waitForIdle()
     }
 
     @Test
     fun `Zeile nennt Name Format Dauer und Equipment`() {
+        scrollTo("Andi")
         rule.onNode(
             hasText("Andi") and hasText("For Time") and
                 hasContentDescription("ca. 28 Min.") and hasContentDescription("Langhantel + Scheiben")
@@ -43,7 +54,7 @@ class AppTest {
         rule.onNodeWithText("Hero, For Time, Zeitlimit 50 Min., zu zweit").assertIsDisplayed()
 
         rule.onNodeWithContentDescription("Zurück").performClick()
-        rule.onNodeWithText("Lupo").assertIsDisplayed()
+        scrollTo("Lupo")
         rule.onNodeWithText("Cash-In").assertDoesNotExist()
     }
 
@@ -59,6 +70,7 @@ class AppTest {
     fun `geoeffnetes Workout bleibt beim Drehen offen`() {
         open("Lupo")
         rule.activityRule.scenario.recreate()
+        rule.waitUntilAtLeastOneExists(hasText("Cash-In"), 5_000)
         rule.onNodeWithText("Cash-In").assertIsDisplayed()
     }
 

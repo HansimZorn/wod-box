@@ -1,9 +1,10 @@
 package com.hansimzorn.wodbox
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -11,6 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -45,23 +48,34 @@ fun EquipmentIcon(id: String, contentDescription: String?) = Icon(
     Modifier.size(with(LocalDensity.current) { 26.sp.toDp() }),
 )
 
+@Composable
+fun EquipmentIcons(equipment: List<Equipment>) = FlowRow(
+    horizontalArrangement = Arrangement.spacedBy(10.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp),
+) {
+    equipment.forEach { EquipmentIcon(it.id, it.name) }
+}
+
+fun Modifier.plate(plate: Plate, edge: Color) = drawBehind {
+    val r = size.minDimension / 2
+    drawCircle(plate.color, r)
+    if (plate == Plate.WHITE) drawCircle(edge, r - 0.5.dp.toPx(), style = Stroke(1.dp.toPx()))
+    drawCircle(plate.onColor.copy(alpha = 0.55f), r - 4.dp.toPx(), style = Stroke(1.5.dp.toPx()))
+}
+
 /** Dauer als Hantelscheibe. Wächst mit der Schriftgröße, damit die Zahl immer hineinpasst. */
 @Composable
 fun TimePlate(time: WodTime, modifier: Modifier = Modifier) {
     val plate = TimeBucket.of(time.typicalMin).plate
-    val edge = MaterialTheme.colorScheme.onSurfaceVariant
     val diameter = with(LocalDensity.current) { 26.sp.toDp() * 1.5f + 12.sp.toDp() * 3f }
     val description = time.label()
     Box(
-        modifier.size(diameter).clearAndSetSemantics { contentDescription = description },
+        modifier
+            .size(diameter)
+            .plate(plate, MaterialTheme.colorScheme.onSurfaceVariant)
+            .clearAndSetSemantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.matchParentSize()) {
-            val r = size.minDimension / 2
-            drawCircle(plate.color, r)
-            if (plate == Plate.WHITE) drawCircle(edge, r - 0.5.dp.toPx(), style = Stroke(1.dp.toPx()))
-            drawCircle(plate.onColor.copy(alpha = 0.55f), r - 4.dp.toPx(), style = Stroke(1.5.dp.toPx()))
-        }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             val small = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp, lineHeight = 13.sp)
             if (time.isApproximate) Text("ca.", color = plate.onColor, style = small)

@@ -2,12 +2,12 @@ package com.hansimzorn.wodbox
 
 import kotlin.math.roundToInt
 
-enum class TimeBucket(val maxMin: Double) {
-    UP_TO_10(10.0),
-    UP_TO_20(20.0),
-    UP_TO_30(30.0),
-    UP_TO_45(45.0),
-    OVER_45(Double.MAX_VALUE);
+enum class TimeBucket(val maxMin: Double, val short: String, val label: String) {
+    UP_TO_10(10.0, "≤10", "bis 10 Minuten"),
+    UP_TO_20(20.0, "10–20", "über 10 bis 20 Minuten"),
+    UP_TO_30(30.0, "20–30", "über 20 bis 30 Minuten"),
+    UP_TO_45(45.0, "30–45", "über 30 bis 45 Minuten"),
+    OVER_45(Double.MAX_VALUE, ">45", "über 45 Minuten");
 
     companion object {
         fun of(minutes: Double) = entries.first { minutes <= it.maxMin }
