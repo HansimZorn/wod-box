@@ -1,6 +1,8 @@
 package com.hansimzorn.wodbox
 
 import android.os.SystemClock
+import android.os.VibrationAttributes
+import android.os.VibratorManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
@@ -25,6 +27,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowSystemClock
 import java.time.Duration
@@ -107,6 +110,21 @@ class TrainingTest {
         assertEquals("ging gut", result.note)
         assertEquals(true, result.rx)
         assertNull(runBlocking { dao.loadTimer() })
+    }
+
+    /** Ohne Zweck hält Android kurze Vibrationen für Tipp-Feedback, das viele abgeschaltet haben. */
+    @Test
+    fun `Startsignal vibriert als Wecker und nicht als Tipp-Feedback`() {
+        open("Fran")
+        tap("Starten")
+        pass(9)
+        repeat(15) {
+            ShadowSystemClock.advanceBy(Duration.ofMillis(100))
+            rule.mainClock.advanceTimeBy(100)
+        }
+        val vibrator = shadowOf(rule.activity.getSystemService(VibratorManager::class.java).defaultVibrator)
+        val attributes = vibrator.vibrationAttributesFromLastVibration as VibrationAttributes?
+        assertEquals(VibrationAttributes.USAGE_ALARM, attributes?.usage)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.hansimzorn.wodbox
 
 import android.content.Context
+import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.SystemClock
@@ -60,6 +61,10 @@ import java.util.UUID
 private class Signaler(context: Context) {
     private val vibrator = context.getSystemService(VibratorManager::class.java).defaultVibrator
 
+    // Ohne Zweck gelten Vibrationen bis 1 s als Tipp-Feedback und entfallen, wenn das abgeschaltet ist.
+    // AudioAttributes statt VibrationAttributes, weil es diese Variante erst ab Android 13 gibt.
+    private val asAlarm = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build()
+
     // Der Konstruktor wirft, wenn das System gerade keinen Tonkanal frei hat. Dann bleibt die Vibration.
     private val tone = try {
         ToneGenerator(AudioManager.STREAM_MUSIC, ToneGenerator.MAX_VOLUME)
@@ -67,6 +72,7 @@ private class Signaler(context: Context) {
         null
     }
 
+    @Suppress("DEPRECATION")
     fun play(signal: Signal) {
         val ms = when (signal) {
             Signal.START -> 700
@@ -74,7 +80,7 @@ private class Signaler(context: Context) {
             Signal.END -> 1500
         }
         tone?.startTone(ToneGenerator.TONE_DTMF_D, ms)
-        vibrator.vibrate(VibrationEffect.createOneShot(ms.toLong(), VibrationEffect.DEFAULT_AMPLITUDE))
+        vibrator.vibrate(VibrationEffect.createOneShot(ms.toLong(), VibrationEffect.DEFAULT_AMPLITUDE), asAlarm)
     }
 
     fun release() = tone?.release()

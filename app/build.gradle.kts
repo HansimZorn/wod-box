@@ -19,8 +19,8 @@ android {
         applicationId = "com.hansimzorn.wodbox"
         minSdk = 31
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.3.0"
+        versionCode = 5
+        versionName = "0.3.1"
     }
     buildTypes {
         debug {
