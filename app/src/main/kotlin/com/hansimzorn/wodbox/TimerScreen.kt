@@ -58,7 +58,7 @@ import java.time.LocalDate
 import java.util.UUID
 
 /** Ton über die Medienlautstärke, dazu Vibration. */
-private class Signaler(context: Context) {
+internal class Signaler(context: Context) {
     private val vibrator = context.getSystemService(VibratorManager::class.java).defaultVibrator
 
     // Ohne Zweck gelten Vibrationen bis 1 s als Tipp-Feedback und entfallen, wenn das abgeschaltet ist.
