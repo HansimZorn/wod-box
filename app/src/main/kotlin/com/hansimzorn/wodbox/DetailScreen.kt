@@ -146,7 +146,7 @@ private fun Poster(wod: Wod) = Column(Modifier.fillMaxWidth(), horizontalAlignme
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
             )
         }
-        block.items.forEach { ItemLine(it) }
+        block.items.forEach { ItemLine(block, it) }
     }
     if (wod.blocks.any { block -> block.items.any { it.rx != null } }) {
         Text(
@@ -170,10 +170,11 @@ private fun Wod.summary() = listOfNotNull(
 private fun String.unbroken() = replace(' ', '\u00A0')
 
 @Composable
-private fun ItemLine(item: Item) = Text(
+private fun ItemLine(block: Block, item: Item) = Text(
     buildAnnotatedString {
-        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(item.amountLabel().unbroken()) }
-        append(" ${item.movement}")
+        val amount = block.amountOf(item).unbroken()
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(amount) }
+        append(if (amount.isEmpty()) item.movement else " ${item.movement}")
         item.rx?.let {
             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(" ${it.metric.unbroken()}") }
             withStyle(SpanStyle(MaterialTheme.colorScheme.onSurfaceVariant, 14.sp)) { append(" (${it.original.unbroken()})") }

@@ -67,7 +67,7 @@ class LayoutTest {
         inspect("$variant-equipment")
         rule.onNodeWithText("WODs anzeigen", substring = true).performClick()
         rule.waitForIdle()
-        for (name in listOf("Lupo", "Palmer", "Super Legs", "Mogadishu Mile")) {
+        for (name in listOf("Lupo", "Palmer", "Super Legs", "Mogadishu Mile", "Linda", "Chad 1000X")) {
             rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(name))
             rule.onNodeWithText(name).performClick()
             rule.waitForIdle()

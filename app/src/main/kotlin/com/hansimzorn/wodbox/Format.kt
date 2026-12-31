@@ -33,6 +33,7 @@ val WodTime.isApproximate get() = confidence == Confidence.LOW
 fun WodTime.label() = (if (isApproximate) "ca. " else "") + rangeLabel(typicalMin, typicalMin)
 
 fun Item.amountLabel(): String {
+    if (amount == null) return ""
     val number = if (amount.isWhole()) amount.toInt().toString() else amount.toString().replace('.', ',')
     return when (unit) {
         Item.Unit.REPS -> number
@@ -43,4 +44,8 @@ fun Item.amountLabel(): String {
 }
 
 fun Block.heading(): String? =
-    listOfNotNull(label, "$rounds Runden".takeIf { rounds > 1 }).joinToString(", ").ifEmpty { null }
+    listOfNotNull(label, repScheme, "$rounds Runden".takeIf { rounds > 1 }).joinToString(", ").ifEmpty { null }
+
+fun Block.amountOf(item: Item) = if (item.amount == null && repScheme == null) "Max." else item.amountLabel()
+
+fun Block.line(item: Item) = "${amountOf(item)} ${item.movement}".trim()

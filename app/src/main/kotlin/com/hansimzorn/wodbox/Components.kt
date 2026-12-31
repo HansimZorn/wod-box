@@ -36,6 +36,8 @@ fun equipmentIcon(id: String): Int = when (id) {
     "wallball" -> R.drawable.eq_wallball
     "jump_rope" -> R.drawable.eq_jump_rope
     "running" -> R.drawable.eq_running
+    "bench" -> R.drawable.eq_bench
+    "rope" -> R.drawable.eq_rope
     "vest" -> R.drawable.eq_vest
     else -> error("Kein Symbol für Equipment $id")
 }

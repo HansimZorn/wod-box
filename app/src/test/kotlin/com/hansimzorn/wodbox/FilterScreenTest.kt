@@ -40,33 +40,33 @@ class FilterScreenTest {
     @Test
     fun `erster Start fragt nach Equipment und merkt es sich`() {
         start("Kettlebell")
-        awaitText("6 Treffer")
+        awaitText("7 Treffer")
 
         rule.activityRule.scenario.recreate()
-        awaitText("6 Treffer")
+        awaitText("7 Treffer")
         tap("Mein Equipment")
         rule.onNodeWithText("Kettlebell").performScrollTo().assertIsOn()
     }
 
     @Test
     fun `Knopf der Equipment-Auswahl nennt die moeglichen WODs`() {
-        awaitText("4 WODs anzeigen")
+        awaitText("5 WODs anzeigen")
         rule.onNodeWithText("Kettlebell").performScrollTo().performClick()
-        awaitText("6 WODs anzeigen")
+        awaitText("7 WODs anzeigen")
     }
 
     @Test
     fun `Zeitstufen filtern und bleiben beim Oeffnen eines Workouts erhalten`() {
         start("Klimmzugstange", "Laufstrecke / Laufband")
-        awaitText("13 Treffer")
+        awaitText("22 Treffer")
         rule.onNodeWithContentDescription("über 20 bis 30 Minuten").performClick()
         rule.onNodeWithContentDescription("über 30 bis 45 Minuten").performClick()
-        awaitText("5 Treffer")
+        awaitText("10 Treffer")
 
         tap("Loredo")
         rule.waitForIdle()
         rule.onNodeWithContentDescription("Zurück").performClick()
-        awaitText("5 Treffer")
+        awaitText("10 Treffer")
         rule.onNodeWithContentDescription("über 20 bis 30 Minuten").assertIsOn()
     }
 
@@ -83,7 +83,7 @@ class FilterScreenTest {
         start("Kettlebell")
         tap("Mehr")
         tap("Core")
-        awaitText("4 Treffer")
+        awaitText("5 Treffer")
         rule.onNodeWithText("Name oder Übung").performTextInput("goblet")
         awaitText("1 Treffer")
     }
@@ -93,9 +93,9 @@ class FilterScreenTest {
         start()
         rule.onNodeWithContentDescription("über 45 Minuten").performClick()
         awaitText("0 Treffer")
-        rule.onNodeWithText("Mit mehr Equipment: 4 Treffer").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Ohne Filter „Zeit“: 4 Treffer").performScrollTo().performClick()
-        awaitText("4 Treffer")
+        rule.onNodeWithText("Mit mehr Equipment: 7 Treffer").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Ohne Filter „Zeit“: 5 Treffer").performScrollTo().performClick()
+        awaitText("5 Treffer")
     }
 
     @Test
@@ -104,7 +104,7 @@ class FilterScreenTest {
         rule.onNodeWithText("Name oder Übung").performTextInput("gibt es nicht")
         awaitText("0 Treffer")
         rule.onNodeWithText("Filter zurücksetzen").performScrollTo().performClick()
-        awaitText("6 Treffer")
+        awaitText("7 Treffer")
     }
 
     @Test

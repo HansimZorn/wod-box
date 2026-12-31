@@ -26,6 +26,8 @@ class FormatTest {
         assertEquals("1,5 Meilen", riley[0].amountLabel())
         assertEquals("150", riley[1].amountLabel())
         assertEquals("800 m", wod("palmer-keith").blocks[0].items[0].amountLabel())
+        assertEquals("1 Meile", wod("murph").blocks[0].items[0].amountLabel())
+        assertEquals("", wod("fran").blocks[0].items[0].amountLabel())
         assertEquals("60 s", wod("durante-core-2").blocks[0].items[3].amountLabel())
     }
 
@@ -36,6 +38,7 @@ class FormatTest {
         assertEquals("5 Runden", palmer[1].heading())
         assertEquals("Cindy, 4 Runden", wod("the-payne-train").blocks[3].heading())
         assertNull(wod("angie").blocks[0].heading())
+        assertEquals("21-15-9", wod("fran").blocks[0].heading())
     }
 
     @Test
@@ -46,5 +49,12 @@ class FormatTest {
         assertEquals(TimeBucket.UP_TO_30, TimeBucket.of(30.0))
         assertEquals(TimeBucket.UP_TO_45, TimeBucket.of(45.0))
         assertEquals(TimeBucket.OVER_45, TimeBucket.of(45.5))
+    }
+
+    @Test
+    fun `Uebungszeile mit Menge Schema oder Maximum`() {
+        assertEquals("20 Pull-up", wod("candy").blocks[0].let { it.line(it.items[0]) })
+        assertEquals("Thruster", wod("fran").blocks[0].let { it.line(it.items[0]) })
+        assertEquals("Max. Pull-up", wod("nicole").blocks[0].let { it.line(it.items[1]) })
     }
 }

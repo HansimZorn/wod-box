@@ -29,11 +29,18 @@ data class Wod(
     val scoreSource: String? = null,
 )
 
+/** [repScheme] wie „21-15-9“ gilt für alle Übungen des Blocks, die dann keine eigene Menge haben. */
 @Serializable
-data class Block(val rounds: Int, val label: String? = null, val items: List<Item>)
+data class Block(
+    val rounds: Int,
+    val label: String? = null,
+    val repScheme: String? = null,
+    val items: List<Item>,
+)
 
+/** Ohne [amount] und ohne Schema im Block: so viele Wiederholungen wie möglich. */
 @Serializable
-data class Item(val amount: Double, val unit: Unit, val movement: String, val rx: Rx? = null) {
+data class Item(val amount: Double? = null, val unit: Unit, val movement: String, val rx: Rx? = null) {
     @Serializable
     enum class Unit {
         @SerialName("reps") REPS,

@@ -11,13 +11,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FilterTest {
+    // Die Abnahmezahlen gelten für die 31 WODs, mit denen sie aufgestellt wurden.
+    private val catalog = testCatalog.copy(wods = testCatalog.wods.filter { it.id in firstEdition })
+
     private fun hits(vararg equipment: String, filter: Filter = Filter()) =
-        testCatalog.search(filter, equipment.toSet())
+        catalog.search(filter, equipment.toSet())
 
     private fun names(vararg equipment: String, filter: Filter = Filter()) =
         hits(*equipment, filter = filter).map { it.wod.name }
 
-    private val everything = testCatalog.equipment.map { it.id }.toTypedArray()
+    private val everything = catalog.equipment.map { it.id }.toTypedArray()
 
     // Abnahmetabelle aus dem Auftrag
 
@@ -105,14 +108,14 @@ class FilterTest {
     @Test
     fun `Schuld ist jeder Filter dessen Wegfall Treffer bringt`() {
         // Über 45 Minuten braucht jedes WOD Equipment; ohne Equipment bleiben kürzere übrig.
-        val blame = testCatalog.blame(Filter(times = setOf(OVER_45)), emptySet())
+        val blame = catalog.blame(Filter(times = setOf(OVER_45)), emptySet())
         assertEquals(mapOf(Facet.EQUIPMENT to 4, Facet.TIME to 4), blame)
     }
 
     @Test
     fun `Schuld bleibt leer wenn erst mehrere Filter zusammen weichen muessen`() {
         val filter = Filter(query = "gibt es nicht", times = setOf(OVER_45), participants = setOf(2))
-        assertEquals(emptyMap<Facet, Int>(), testCatalog.blame(filter, emptySet()))
+        assertEquals(emptyMap<Facet, Int>(), catalog.blame(filter, emptySet()))
     }
 
     @Test

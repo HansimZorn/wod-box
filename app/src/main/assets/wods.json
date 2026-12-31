@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "catalogVersion": 1,
+ "catalogVersion": 2,
  "rxOrder": "Männer/Frauen",
  "equipment": [
   {
@@ -59,12 +59,77 @@
    "substitute": "Rudern oder Shuttle Runs"
   },
   {
+   "id": "bench",
+   "name": "Hantelbank",
+   "substitute": "Floor Press"
+  },
+  {
+   "id": "rope",
+   "name": "Kletterseil",
+   "substitute": "Strict Pull-ups"
+  },
+  {
    "id": "vest",
    "name": "Gewichtsweste",
    "substitute": "ohne Weste (skaliert)"
   }
  ],
  "wods": [
+  {
+   "id": "amanda",
+   "name": "Amanda",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "9-7-5",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Ring Muscle-up"
+      },
+      {
+       "unit": "reps",
+       "movement": "Squat Snatch",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "rings",
+    "barbell"
+   ],
+   "focus": [
+    "kraft",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 8,
+    "rangeMin": 6.5,
+    "rangeMax": 12,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 6.5,
+      "high": 7,
+      "url": "https://przilla.app/wod/amanda"
+     },
+     {
+      "low": 7,
+      "high": 12,
+      "url": "https://kreidebuch.de/en/benchmarks/amanda"
+     }
+    ]
+   }
+  },
   {
    "id": "andi",
    "name": "Andi",
@@ -211,6 +276,56 @@
    }
   },
   {
+   "id": "annie",
+   "name": "Annie",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "50-40-30-20-10",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Double-Under"
+      },
+      {
+       "unit": "reps",
+       "movement": "Sit-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "jump_rope"
+   ],
+   "focus": [
+    "cardio",
+    "core"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 9,
+    "rangeMin": 7,
+    "rangeMax": 12,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 7,
+      "high": 8,
+      "url": "https://przilla.app/wod/annie"
+     },
+     {
+      "low": 9,
+      "high": 12,
+      "url": "https://kreidebuch.de/en/benchmarks/annie"
+     }
+    ]
+   }
+  },
+  {
    "id": "bad-karma",
    "name": "Bad Karma",
    "category": "benchmark",
@@ -339,6 +454,202 @@
    }
   },
   {
+   "id": "badger",
+   "name": "Badger",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 3,
+     "items": [
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Squat Clean",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 800,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "pullup_bar",
+    "running"
+   ],
+   "focus": [
+    "kraft",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 36,
+    "rangeMin": 31,
+    "rangeMax": 40,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 37,
+      "high": 40,
+      "url": "https://przilla.app/wod/badger"
+     },
+     {
+      "low": 31,
+      "high": 38,
+      "url": "https://kreidebuch.de/en/benchmarks/badger"
+     }
+    ]
+   }
+  },
+  {
+   "id": "barbara",
+   "name": "Barbara",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 40,
+       "unit": "reps",
+       "movement": "Sit-up"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 180,
+       "unit": "s",
+       "movement": "Rest"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "core"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Genau 3 Minuten Pause nach jeder Runde, die Pausen zählen zur Gesamtzeit.",
+   "time": {
+    "typicalMin": 34,
+    "rangeMin": 31,
+    "rangeMax": 36,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 32.83,
+      "high": 35,
+      "url": "https://przilla.app/wod/barbara"
+     },
+     {
+      "low": 31,
+      "high": 36,
+      "url": "https://kreidebuch.de/en/benchmarks/barbara"
+     }
+    ]
+   }
+  },
+  {
+   "id": "barbara-ann",
+   "name": "Barbara Ann",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Handstand Push-up"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Deadlift",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "amount": 40,
+       "unit": "reps",
+       "movement": "Sit-up"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Double-Under"
+      },
+      {
+       "amount": 180,
+       "unit": "s",
+       "movement": "Rest"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "jump_rope"
+   ],
+   "focus": [
+    "oberkoerper",
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/benchmark/barbara-ann",
+   "note": "Genau 3 Minuten Pause nach jeder Runde, die Pausen zählen zur Gesamtzeit. Braucht eine freie Wand.",
+   "time": {
+    "typicalMin": 38,
+    "rangeMin": 35,
+    "rangeMax": 41,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 35,
+      "high": 41,
+      "url": "https://kreidebuch.de/en/benchmarks/barbaraann"
+     }
+    ]
+   }
+  },
+  {
    "id": "bert",
    "name": "Bert",
    "category": "hero",
@@ -441,6 +752,202 @@
    }
   },
   {
+   "id": "candy",
+   "name": "Candy",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 40,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 60,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "beine"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 24,
+    "rangeMin": 21,
+    "rangeMax": 30,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 21,
+      "high": 23,
+      "url": "https://przilla.app/wod/candy"
+     },
+     {
+      "low": 23,
+      "high": 30,
+      "url": "https://kreidebuch.de/en/benchmarks/candy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chad",
+   "name": "Chad 1000X",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 1000,
+       "unit": "reps",
+       "movement": "Box Step-up",
+       "rx": {
+        "original": "20 in, Rucksack 45/35 lb",
+        "metric": "50 cm, Rucksack 20/16 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "box"
+   ],
+   "focus": [
+    "beine",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/benchmark/chad1000x",
+   "note": "Rx mit beladenem Rucksack.",
+   "time": {
+    "typicalMin": 70,
+    "rangeMin": 55,
+    "rangeMax": 90,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 55,
+      "high": 60,
+      "url": "https://przilla.app/wod/chad"
+     },
+     {
+      "low": 75,
+      "high": 90,
+      "url": "https://kreidebuch.de/en/benchmarks/chad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "category": "girl",
+   "type": "rounds",
+   "blocks": [
+    {
+     "rounds": 30,
+     "items": [
+      {
+       "amount": 5,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "durationMin": 30,
+   "typicalScore": "15–18 Runden",
+   "scoreSource": "https://przilla.app/wod/chelsea",
+   "note": "EMOM: Jede Minute beginnt eine neue Runde, 30 Minuten lang.",
+   "time": {
+    "typicalMin": 30,
+    "basis": "fixed"
+   }
+  },
+  {
+   "id": "cindy",
+   "name": "Cindy",
+   "category": "girl",
+   "type": "amrap",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 5,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "durationMin": 20,
+   "typicalScore": "16,5–19,5 Runden",
+   "scoreSource": "https://przilla.app/wod/cindy",
+   "time": {
+    "typicalMin": 20,
+    "basis": "fixed"
+   }
+  },
+  {
    "id": "coe",
    "name": "Coe",
    "category": "hero",
@@ -509,6 +1016,92 @@
    }
   },
   {
+   "id": "daniel",
+   "name": "Daniel",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 21,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 800,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 21,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "pullup_bar",
+    "running",
+    "barbell"
+   ],
+   "focus": [
+    "cardio",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 22,
+    "rangeMin": 15.92,
+    "rangeMax": 29,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 15.92,
+      "high": 18.37,
+      "url": "https://przilla.app/wod/daniel"
+     },
+     {
+      "low": 23,
+      "high": 29,
+      "url": "https://kreidebuch.de/en/benchmarks/daniel"
+     }
+    ]
+   }
+  },
+  {
    "id": "danny",
    "name": "Danny",
    "category": "hero",
@@ -562,6 +1155,61 @@
    "time": {
     "typicalMin": 20,
     "basis": "fixed"
+   }
+  },
+  {
+   "id": "diane",
+   "name": "Diane",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "21-15-9",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Deadlift",
+       "rx": {
+        "original": "225/155 lb",
+        "metric": "102/70 kg"
+       }
+      },
+      {
+       "unit": "reps",
+       "movement": "Handstand Push-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Braucht eine freie Wand.",
+   "time": {
+    "typicalMin": 6,
+    "rangeMin": 4,
+    "rangeMax": 7,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 5.3,
+      "high": 6.58,
+      "url": "https://przilla.app/wod/diane"
+     },
+     {
+      "low": 4,
+      "high": 7,
+      "url": "https://kreidebuch.de/en/benchmarks/diane"
+     }
+    ]
    }
   },
   {
@@ -674,6 +1322,73 @@
    }
   },
   {
+   "id": "dt",
+   "name": "DT",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Deadlift",
+       "rx": {
+        "original": "155/105 lb",
+        "metric": "70/48 kg"
+       }
+      },
+      {
+       "amount": 9,
+       "unit": "reps",
+       "movement": "Hang Power Clean",
+       "rx": {
+        "original": "155/105 lb",
+        "metric": "70/48 kg"
+       }
+      },
+      {
+       "amount": 6,
+       "unit": "reps",
+       "movement": "Push Jerk",
+       "rx": {
+        "original": "155/105 lb",
+        "metric": "70/48 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 9,
+    "rangeMin": 7.5,
+    "rangeMax": 11,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 7.5,
+      "high": 9,
+      "url": "https://przilla.app/wod/dt"
+     },
+     {
+      "low": 8,
+      "high": 11,
+      "url": "https://kreidebuch.de/en/benchmarks/dt"
+     }
+    ]
+   }
+  },
+  {
    "id": "durante-core-2",
    "name": "Durante Core 2",
    "category": "benchmark",
@@ -724,6 +1439,126 @@
       "low": 7,
       "high": 8,
       "url": "https://przilla.app/wod/durante-core-2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "elizabeth",
+   "name": "Elizabeth",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "21-15-9",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Clean",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "unit": "reps",
+       "movement": "Ring Dip"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "rings"
+   ],
+   "focus": [
+    "kraft",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 6,
+    "rangeMin": 5,
+    "rangeMax": 8,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 5.17,
+      "high": 6,
+      "url": "https://przilla.app/wod/elizabeth"
+     },
+     {
+      "low": 5,
+      "high": 8,
+      "url": "https://kreidebuch.de/en/benchmarks/elizabeth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ellen",
+   "name": "Ellen",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 3,
+     "items": [
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 21,
+       "unit": "reps",
+       "movement": "Dumbbell Snatch",
+       "rx": {
+        "original": "50/35 lb",
+        "metric": "23/16 kg"
+       }
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Dumbbell Thruster",
+       "rx": {
+        "original": "50/35 lb je Hantel",
+        "metric": "23/16 kg je Hantel"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "focus": [
+    "cardio",
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/benchmark/ellen",
+   "note": "Snatches mit einer Kurzhantel, Thruster mit zwei.",
+   "time": {
+    "typicalMin": 13,
+    "rangeMin": 12,
+    "rangeMax": 15,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 12,
+      "high": 13,
+      "url": "https://przilla.app/wod/ellen"
+     },
+     {
+      "low": 12,
+      "high": 15,
+      "url": "https://kreidebuch.de/en/benchmarks/ellen"
      }
     ]
    }
@@ -782,6 +1617,68 @@
       "low": 13,
       "high": 17,
       "url": "https://kreidebuch.de/en/benchmarks/erin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "eva",
+   "name": "Eva",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 800,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "2/1.5 pood",
+        "metric": "32/24 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "kettlebell",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 48,
+    "rangeMin": 42,
+    "rangeMax": 58,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 42,
+      "high": 45,
+      "url": "https://przilla.app/wod/eva"
+     },
+     {
+      "low": 48,
+      "high": 58,
+      "url": "https://kreidebuch.de/en/benchmarks/eva"
      }
     ]
    }
@@ -1046,6 +1943,285 @@
    }
   },
   {
+   "id": "fran",
+   "name": "Fran",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "21-15-9",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 5,
+    "rangeMin": 4,
+    "rangeMax": 6.5,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 4.47,
+      "high": 5.47,
+      "url": "https://przilla.app/wod/fran"
+     },
+     {
+      "low": 4,
+      "high": 6.5,
+      "url": "https://kreidebuch.de/en/benchmarks/fran"
+     }
+    ]
+   }
+  },
+  {
+   "id": "glen",
+   "name": "Glen",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Clean & Jerk",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "amount": 1,
+       "unit": "mile",
+       "movement": "Run"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Rope Climb",
+       "rx": {
+        "original": "15 ft",
+        "metric": "4,5 m"
+       }
+      },
+      {
+       "amount": 1,
+       "unit": "mile",
+       "movement": "Run"
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Burpee"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "running",
+    "rope"
+   ],
+   "focus": [
+    "cardio",
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "1 Meile = 1,6 km.",
+   "time": {
+    "typicalMin": 41,
+    "rangeMin": 36,
+    "rangeMax": 44,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 40,
+      "high": 44,
+      "url": "https://przilla.app/wod/glen"
+     },
+     {
+      "low": 36,
+      "high": 43,
+      "url": "https://kreidebuch.de/en/benchmarks/glen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "grace",
+   "name": "Grace",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Clean & Jerk",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 4,
+    "rangeMin": 3,
+    "rangeMax": 5,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 3.17,
+      "high": 3.92,
+      "url": "https://przilla.app/wod/grace"
+     },
+     {
+      "low": 3,
+      "high": 5,
+      "url": "https://kreidebuch.de/en/benchmarks/grace"
+     }
+    ]
+   }
+  },
+  {
+   "id": "grettel",
+   "name": "Grettel",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 10,
+     "items": [
+      {
+       "amount": 3,
+       "unit": "reps",
+       "movement": "Clean & Jerk",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "amount": 3,
+       "unit": "reps",
+       "movement": "Burpee over the Bar"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/benchmark/grettel",
+   "time": {
+    "typicalMin": 8,
+    "rangeMin": 6.5,
+    "rangeMax": 10,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 6.5,
+      "high": 7,
+      "url": "https://przilla.app/wod/grettel"
+     },
+     {
+      "low": 7,
+      "high": 10,
+      "url": "https://kreidebuch.de/en/benchmarks/grettel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gwen",
+   "name": "Gwen",
+   "category": "girl",
+   "type": "rounds",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "15-12-9",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Clean & Jerk (unbroken)"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "typicalScore": "70–79 kg (155–175 lb)",
+   "scoreSource": "https://przilla.app/wod/gwen",
+   "note": "Gleiches, frei gewähltes Gewicht für alle Sätze, am Boden nur Touch-and-go. Pause zwischen den Sätzen nach Bedarf. Gewertet wird das Gewicht.",
+   "time": {
+    "typicalMin": 16,
+    "rangeMin": 12,
+    "rangeMax": 20,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 12,
+      "high": 20,
+      "url": "https://przilla.app/wod/gwen"
+     }
+    ]
+   }
+  },
+  {
    "id": "hansen",
    "name": "Hansen",
    "category": "hero",
@@ -1111,6 +2287,196 @@
       "url": "https://homewodrx.com/workouts/hansen"
      }
     ]
+   }
+  },
+  {
+   "id": "helen",
+   "name": "Helen",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 3,
+     "items": [
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 21,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1.5/1 pood",
+        "metric": "24/16 kg"
+       }
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "kettlebell",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 10,
+    "rangeMin": 9.5,
+    "rangeMax": 12,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 9.67,
+      "high": 10.7,
+      "url": "https://przilla.app/wod/helen"
+     },
+     {
+      "low": 9.5,
+      "high": 12,
+      "url": "https://kreidebuch.de/en/benchmarks/helen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "helton",
+   "name": "Helton",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 3,
+     "items": [
+      {
+       "amount": 800,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Dumbbell Squat Clean",
+       "rx": {
+        "original": "50/35 lb je Hantel",
+        "metric": "23/16 kg je Hantel"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Burpee"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "dumbbells"
+   ],
+   "focus": [
+    "cardio",
+    "beine"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 38,
+    "rangeMin": 36,
+    "rangeMax": 39,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 36,
+      "high": 39,
+      "url": "https://przilla.app/wod/helton"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hope",
+   "name": "Hope",
+   "category": "girl",
+   "type": "rounds",
+   "blocks": [
+    {
+     "rounds": 3,
+     "items": [
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Power Snatch",
+       "rx": {
+        "original": "75/55 lb",
+        "metric": "34/25 kg"
+       }
+      },
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Thruster",
+       "rx": {
+        "original": "75/55 lb",
+        "metric": "34/25 kg"
+       }
+      },
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Chest-to-Bar Pull-up"
+      },
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Rest"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "box",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "durationMin": 17,
+   "typicalScore": "206–230 Wiederholungen",
+   "scoreSource": "https://przilla.app/wod/hope",
+   "note": "Jede Minute Stationswechsel. Gewertet werden alle Wiederholungen zusammen.",
+   "time": {
+    "typicalMin": 17,
+    "basis": "fixed"
    }
   },
   {
@@ -1183,6 +2549,61 @@
       "low": 24,
       "high": 31,
       "url": "https://musclefitprogram.com/workouts/hero-wod/hotshots-19"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ingrid",
+   "name": "Ingrid",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 10,
+     "items": [
+      {
+       "amount": 3,
+       "unit": "reps",
+       "movement": "Snatch",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "amount": 3,
+       "unit": "reps",
+       "movement": "Burpee over the Bar"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/benchmark/ingrid",
+   "time": {
+    "typicalMin": 8,
+    "rangeMin": 7,
+    "rangeMax": 11,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 7,
+      "high": 8,
+      "url": "https://przilla.app/wod/ingrid"
+     },
+     {
+      "low": 8,
+      "high": 11,
+      "url": "https://kreidebuch.de/en/benchmarks/ingrid"
      }
     ]
    }
@@ -1263,6 +2684,622 @@
    }
   },
   {
+   "id": "isabel",
+   "name": "Isabel",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Snatch",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 3,
+    "rangeMin": 2.25,
+    "rangeMax": 5,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 2.25,
+      "high": 2.75,
+      "url": "https://przilla.app/wod/isabel"
+     },
+     {
+      "low": 3,
+      "high": 5,
+      "url": "https://kreidebuch.de/en/benchmarks/isabel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jackie",
+   "name": "Jackie",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 1000,
+       "unit": "m",
+       "movement": "Row"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "45/35 lb",
+        "metric": "20/15 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "rower",
+    "barbell",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 8,
+    "rangeMin": 7,
+    "rangeMax": 9.5,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 8.5,
+      "high": 9.5,
+      "url": "https://przilla.app/wod/jackie"
+     },
+     {
+      "low": 7,
+      "high": 9,
+      "url": "https://kreidebuch.de/en/benchmarks/jackie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jason",
+   "name": "Jason",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 5,
+       "unit": "reps",
+       "movement": "Ring Muscle-up"
+      },
+      {
+       "amount": 75,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Ring Muscle-up"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Ring Muscle-up"
+      },
+      {
+       "amount": 25,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Ring Muscle-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "rings"
+   ],
+   "focus": [
+    "oberkoerper",
+    "beine"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 24,
+    "rangeMin": 20,
+    "rangeMax": 26,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 24,
+      "high": 26,
+      "url": "https://przilla.app/wod/jason"
+     },
+     {
+      "low": 20,
+      "high": 26,
+      "url": "https://kreidebuch.de/en/benchmarks/jason"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jerry",
+   "name": "Jerry",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 1,
+       "unit": "mile",
+       "movement": "Run"
+      },
+      {
+       "amount": 2000,
+       "unit": "m",
+       "movement": "Row"
+      },
+      {
+       "amount": 1,
+       "unit": "mile",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "rower"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "1 Meile = 1,6 km.",
+   "time": {
+    "typicalMin": 27,
+    "rangeMin": 22.25,
+    "rangeMax": 34,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 22.25,
+      "high": 24,
+      "url": "https://przilla.app/wod/jerry"
+     },
+     {
+      "low": 29,
+      "high": 34,
+      "url": "https://kreidebuch.de/en/benchmarks/jerry"
+     }
+    ]
+   }
+  },
+  {
+   "id": "josh",
+   "name": "Josh",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 21,
+       "unit": "reps",
+       "movement": "Overhead Squat",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 42,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Overhead Squat",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 9,
+       "unit": "reps",
+       "movement": "Overhead Squat",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 18,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "beine"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 12,
+    "rangeMin": 7.33,
+    "rangeMax": 19,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 7.33,
+      "high": 8.83,
+      "url": "https://przilla.app/wod/josh"
+     },
+     {
+      "low": 14,
+      "high": 19,
+      "url": "https://kreidebuch.de/en/benchmarks/josh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jt",
+   "name": "JT",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "21-15-9",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Handstand Push-up"
+      },
+      {
+       "unit": "reps",
+       "movement": "Ring Dip"
+      },
+      {
+       "unit": "reps",
+       "movement": "Push-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "rings"
+   ],
+   "focus": [
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Braucht eine freie Wand.",
+   "time": {
+    "typicalMin": 12,
+    "rangeMin": 8,
+    "rangeMax": 17,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 8,
+      "high": 10,
+      "url": "https://przilla.app/wod/jt"
+     },
+     {
+      "low": 12,
+      "high": 17,
+      "url": "https://kreidebuch.de/en/benchmarks/jt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "karen",
+   "name": "Karen",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 150,
+       "unit": "reps",
+       "movement": "Wall Ball Shot",
+       "rx": {
+        "original": "20/14 lb",
+        "metric": "9/6 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "wallball"
+   ],
+   "focus": [
+    "beine",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Wall-Ball-Ziel 10/9 ft (3,05/2,75 m).",
+   "time": {
+    "typicalMin": 8,
+    "rangeMin": 7.33,
+    "rangeMax": 10,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 7.33,
+      "high": 8.37,
+      "url": "https://przilla.app/wod/karen"
+     },
+     {
+      "low": 7.5,
+      "high": 10,
+      "url": "https://kreidebuch.de/en/benchmarks/karen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kelly",
+   "name": "Kelly",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Wall Ball Shot",
+       "rx": {
+        "original": "20/14 lb",
+        "metric": "9/6 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "box",
+    "wallball"
+   ],
+   "focus": [
+    "cardio",
+    "beine"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Wall-Ball-Ziel 10/9 ft (3,05/2,75 m).",
+   "time": {
+    "typicalMin": 27,
+    "rangeMin": 24,
+    "rangeMax": 29,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 26,
+      "high": 29,
+      "url": "https://przilla.app/wod/kelly"
+     },
+     {
+      "low": 24,
+      "high": 29,
+      "url": "https://kreidebuch.de/en/benchmarks/kelly"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lane",
+   "name": "Lane",
+   "category": "girl",
+   "type": "rounds",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Hang Power Snatch",
+       "rx": {
+        "original": "0.75 × BW",
+        "metric": "0,75 × Körpergewicht"
+       }
+      },
+      {
+       "unit": "reps",
+       "movement": "Handstand Push-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/benchmark/lane",
+   "typicalScore": "90–110 Wiederholungen",
+   "scoreSource": "https://przilla.app/wod/lane",
+   "note": "So viele Wiederholungen wie möglich, Pause zwischen den Runden nach Bedarf. Braucht eine freie Wand. Keine Zeit im Netz gefunden, Schätzung.",
+   "time": {
+    "typicalMin": 20,
+    "rangeMin": 15,
+    "rangeMax": 25,
+    "basis": "estimate",
+    "confidence": "low",
+    "sources": []
+   }
+  },
+  {
+   "id": "linda",
+   "name": "Linda",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "10-9-8-7-6-5-4-3-2-1",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Deadlift",
+       "rx": {
+        "original": "1.5 × BW",
+        "metric": "1,5 × Körpergewicht"
+       }
+      },
+      {
+       "unit": "reps",
+       "movement": "Bench Press",
+       "rx": {
+        "original": "1 × BW",
+        "metric": "1 × Körpergewicht"
+       }
+      },
+      {
+       "unit": "reps",
+       "movement": "Clean",
+       "rx": {
+        "original": "0.75 × BW",
+        "metric": "0,75 × Körpergewicht"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "focus": [
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Auch „Three Bars of Death“. Am besten drei Hanteln vorbereiten.",
+   "time": {
+    "typicalMin": 27,
+    "rangeMin": 23,
+    "rangeMax": 30,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 26,
+      "high": 29,
+      "url": "https://przilla.app/wod/linda"
+     },
+     {
+      "low": 23,
+      "high": 30,
+      "url": "https://kreidebuch.de/en/benchmarks/linda"
+     }
+    ]
+   }
+  },
+  {
    "id": "loredo",
    "name": "Loredo",
    "category": "hero",
@@ -1330,6 +3367,67 @@
       "low": 24,
       "high": 24,
       "url": "https://personalrecordsapp.com/exercise/loredo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "luce",
+   "name": "Luce",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 3,
+     "items": [
+      {
+       "amount": 1000,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Ring Muscle-up"
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "rings"
+   ],
+   "focus": [
+    "cardio",
+    "beine"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/benchmark/luce",
+   "optionalEquipment": [
+    "vest"
+   ],
+   "note": "Rx mit Weste 20/14 lb (9/6 kg).",
+   "time": {
+    "typicalMin": 41,
+    "rangeMin": 31,
+    "rangeMax": 50,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 45,
+      "high": 50,
+      "url": "https://przilla.app/wod/luce"
+     },
+     {
+      "low": 31,
+      "high": 38,
+      "url": "https://kreidebuch.de/en/benchmarks/luce"
      }
     ]
    }
@@ -1479,6 +3577,332 @@
    }
   },
   {
+   "id": "lyla",
+   "name": "Lyla",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "10-9-8-7-6-5-4-3-2-1",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Ring Muscle-up"
+      },
+      {
+       "unit": "reps",
+       "movement": "Clean & Jerk",
+       "rx": {
+        "original": "1 × BW",
+        "metric": "1 × Körpergewicht"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "rings",
+    "barbell"
+   ],
+   "focus": [
+    "oberkoerper",
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/benchmark/lyla",
+   "time": {
+    "typicalMin": 27,
+    "rangeMin": 14,
+    "rangeMax": 40,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 35,
+      "high": 40,
+      "url": "https://przilla.app/wod/lyla"
+     },
+     {
+      "low": 14,
+      "high": 19,
+      "url": "https://kreidebuch.de/en/benchmarks/lyla"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lynne",
+   "name": "Lynne",
+   "category": "girl",
+   "type": "rounds",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Bench Press",
+       "rx": {
+        "original": "1 × BW",
+        "metric": "1 × Körpergewicht"
+       }
+      },
+      {
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "bench",
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "typicalScore": "120–150 Wiederholungen",
+   "scoreSource": "https://przilla.app/wod/lynne",
+   "note": "So viele Wiederholungen wie möglich, kein Zeitlimit. Keine Zeit im Netz gefunden, Schätzung.",
+   "time": {
+    "typicalMin": 20,
+    "rangeMin": 15,
+    "rangeMax": 25,
+    "basis": "estimate",
+    "confidence": "low",
+    "sources": []
+   }
+  },
+  {
+   "id": "maggie",
+   "name": "Maggie",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Handstand Push-up"
+      },
+      {
+       "amount": 40,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 60,
+       "unit": "reps",
+       "movement": "Pistol (abwechselnd)"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "beine"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Braucht eine freie Wand.",
+   "time": {
+    "typicalMin": 42,
+    "rangeMin": 32,
+    "rangeMax": 48,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 44,
+      "high": 48,
+      "url": "https://przilla.app/wod/maggie"
+     },
+     {
+      "low": 32,
+      "high": 42,
+      "url": "https://kreidebuch.de/en/benchmarks/maggie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "marguerita",
+   "name": "Marguerita",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 50,
+     "items": [
+      {
+       "amount": 1,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 1,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 1,
+       "unit": "reps",
+       "movement": "Jumping Jack"
+      },
+      {
+       "amount": 1,
+       "unit": "reps",
+       "movement": "Sit-up"
+      },
+      {
+       "amount": 1,
+       "unit": "reps",
+       "movement": "Handstand"
+      }
+     ]
+    }
+   ],
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "core"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Braucht eine freie Wand.",
+   "time": {
+    "typicalMin": 21,
+    "rangeMin": 19,
+    "rangeMax": 24,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 20,
+      "high": 22,
+      "url": "https://przilla.app/wod/marguerita"
+     },
+     {
+      "low": 19,
+      "high": 24,
+      "url": "https://kreidebuch.de/en/benchmarks/marguerita"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mary",
+   "name": "Mary",
+   "category": "girl",
+   "type": "amrap",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 5,
+       "unit": "reps",
+       "movement": "Handstand Push-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Pistol (abwechselnd)"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "beine"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "durationMin": 20,
+   "typicalScore": "10–12 Runden",
+   "scoreSource": "https://przilla.app/wod/mary",
+   "note": "Braucht eine freie Wand.",
+   "time": {
+    "typicalMin": 20,
+    "basis": "fixed"
+   }
+  },
+  {
+   "id": "michael",
+   "name": "Michael",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 3,
+     "items": [
+      {
+       "amount": 800,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Back Extension"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Sit-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "ghd"
+   ],
+   "focus": [
+    "cardio",
+    "core"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 26,
+    "rangeMin": 20,
+    "rangeMax": 33,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 20,
+      "high": 22,
+      "url": "https://przilla.app/wod/michael"
+     },
+     {
+      "low": 27,
+      "high": 33,
+      "url": "https://kreidebuch.de/en/benchmarks/michael"
+     }
+    ]
+   }
+  },
+  {
    "id": "mogadishu-mile",
    "name": "Mogadishu Mile",
    "category": "hero",
@@ -1547,6 +3971,301 @@
       "url": "https://przilla.app/wod/mogadishu-mile"
      }
     ]
+   }
+  },
+  {
+   "id": "morrison",
+   "name": "Morrison",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "repScheme": "50-40-30-20-10",
+     "items": [
+      {
+       "unit": "reps",
+       "movement": "Wall Ball Shot",
+       "rx": {
+        "original": "20/14 lb",
+        "metric": "9/6 kg"
+       }
+      },
+      {
+       "unit": "reps",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1.5/1 pood",
+        "metric": "24/16 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "wallball",
+    "box",
+    "kettlebell"
+   ],
+   "focus": [
+    "cardio",
+    "beine"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Wall-Ball-Ziel 10/9 ft (3,05/2,75 m).",
+   "time": {
+    "typicalMin": 26,
+    "rangeMin": 22,
+    "rangeMax": 30,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 27,
+      "high": 30,
+      "url": "https://przilla.app/wod/morrison"
+     },
+     {
+      "low": 22,
+      "high": 27,
+      "url": "https://kreidebuch.de/en/benchmarks/morrison"
+     }
+    ]
+   }
+  },
+  {
+   "id": "murph",
+   "name": "Murph",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 1,
+       "unit": "mile",
+       "movement": "Run"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 200,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 300,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 1,
+       "unit": "mile",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "optionalEquipment": [
+    "vest"
+   ],
+   "note": "1 Meile = 1,6 km. Pull-ups, Push-ups und Air Squats beliebig aufteilen. Rx mit Weste 20/14 lb (9/6 kg).",
+   "time": {
+    "typicalMin": 50,
+    "rangeMin": 43,
+    "rangeMax": 60,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 43,
+      "high": 48,
+      "url": "https://przilla.app/wod/murph"
+     },
+     {
+      "low": 48,
+      "high": 60,
+      "url": "https://kreidebuch.de/en/benchmarks/murph"
+     }
+    ]
+   }
+  },
+  {
+   "id": "nancy",
+   "name": "Nancy",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Overhead Squat",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "barbell"
+   ],
+   "focus": [
+    "beine",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 16,
+    "rangeMin": 13,
+    "rangeMax": 17,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 15.5,
+      "high": 17,
+      "url": "https://przilla.app/wod/nancy"
+     },
+     {
+      "low": 13,
+      "high": 17,
+      "url": "https://kreidebuch.de/en/benchmarks/nancy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "nate",
+   "name": "Nate",
+   "category": "hero",
+   "type": "amrap",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 2,
+       "unit": "reps",
+       "movement": "Ring Muscle-up"
+      },
+      {
+       "amount": 4,
+       "unit": "reps",
+       "movement": "Handstand Push-up"
+      },
+      {
+       "amount": 8,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "2/1.5 pood",
+        "metric": "32/24 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "rings",
+    "kettlebell"
+   ],
+   "focus": [
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "durationMin": 20,
+   "typicalScore": "12–14 Runden",
+   "scoreSource": "https://przilla.app/wod/nate",
+   "note": "Braucht eine freie Wand.",
+   "time": {
+    "typicalMin": 20,
+    "basis": "fixed"
+   }
+  },
+  {
+   "id": "nicole",
+   "name": "Nicole",
+   "category": "girl",
+   "type": "amrap",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "durationMin": 20,
+   "typicalScore": "100–120 Pull-ups",
+   "scoreSource": "https://przilla.app/wod/nicole",
+   "note": "Pull-ups je Runde bis zum ersten Loslassen. Gewertet werden alle Pull-ups zusammen.",
+   "time": {
+    "typicalMin": 20,
+    "basis": "fixed"
    }
   },
   {
@@ -1698,6 +4417,56 @@
     "basis": "estimate",
     "confidence": "low",
     "sources": []
+   }
+  },
+  {
+   "id": "randy",
+   "name": "Randy",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 75,
+       "unit": "reps",
+       "movement": "Power Snatch",
+       "rx": {
+        "original": "75/55 lb",
+        "metric": "34/25 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 6,
+    "rangeMin": 5,
+    "rangeMax": 7.5,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 5,
+      "high": 6,
+      "url": "https://przilla.app/wod/randy"
+     },
+     {
+      "low": 5.5,
+      "high": 7.5,
+      "url": "https://kreidebuch.de/en/benchmarks/randy"
+     }
+    ]
    }
   },
   {
@@ -1894,6 +4663,57 @@
       "low": 20,
       "high": 25,
       "url": "https://nonstopcrossfit.com/wod/roy-workout"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ryan",
+   "name": "Ryan",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 7,
+       "unit": "reps",
+       "movement": "Ring Muscle-up"
+      },
+      {
+       "amount": 21,
+       "unit": "reps",
+       "movement": "Burpee"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "rings"
+   ],
+   "focus": [
+    "oberkoerper",
+    "cardio"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 18,
+    "rangeMin": 15,
+    "rangeMax": 23,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 15,
+      "high": 17,
+      "url": "https://przilla.app/wod/ryan"
+     },
+     {
+      "low": 17,
+      "high": 23,
+      "url": "https://kreidebuch.de/en/benchmarks/ryan"
      }
     ]
    }
@@ -2275,6 +5095,97 @@
    }
   },
   {
+   "id": "the-seven",
+   "name": "The Seven",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 7,
+     "items": [
+      {
+       "amount": 7,
+       "unit": "reps",
+       "movement": "Handstand Push-up"
+      },
+      {
+       "amount": 7,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "amount": 7,
+       "unit": "reps",
+       "movement": "Knees-to-Elbow"
+      },
+      {
+       "amount": 7,
+       "unit": "reps",
+       "movement": "Deadlift",
+       "rx": {
+        "original": "245/165 lb",
+        "metric": "111/75 kg"
+       }
+      },
+      {
+       "amount": 7,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 7,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "2/1.5 pood",
+        "metric": "32/24 kg"
+       }
+      },
+      {
+       "amount": 7,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "pullup_bar",
+    "kettlebell"
+   ],
+   "focus": [
+    "kraft",
+    "oberkoerper"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "note": "Braucht eine freie Wand.",
+   "time": {
+    "typicalMin": 33,
+    "rangeMin": 28,
+    "rangeMax": 37.5,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 32.5,
+      "high": 37.5,
+      "url": "https://przilla.app/wod/the-seven"
+     },
+     {
+      "low": 28,
+      "high": 35,
+      "url": "https://kreidebuch.de/en/benchmarks/theseven"
+     }
+    ]
+   }
+  },
+  {
    "id": "tommy-mac",
    "name": "Tommy Mac",
    "category": "hero",
@@ -2383,6 +5294,102 @@
       "low": 13.6,
       "high": 26.5,
       "url": "https://wodwell.com/wod/tommy-mac/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tommy-v",
+   "name": "Tommy V",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 21,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "115/75 lb",
+        "metric": "52/34 kg"
+       }
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Rope Climb",
+       "rx": {
+        "original": "15 ft",
+        "metric": "4,5 m"
+       }
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "115/75 lb",
+        "metric": "52/34 kg"
+       }
+      },
+      {
+       "amount": 9,
+       "unit": "reps",
+       "movement": "Rope Climb",
+       "rx": {
+        "original": "15 ft",
+        "metric": "4,5 m"
+       }
+      },
+      {
+       "amount": 9,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "115/75 lb",
+        "metric": "52/34 kg"
+       }
+      },
+      {
+       "amount": 6,
+       "unit": "reps",
+       "movement": "Rope Climb",
+       "rx": {
+        "original": "15 ft",
+        "metric": "4,5 m"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "rope"
+   ],
+   "focus": [
+    "oberkoerper",
+    "kraft"
+   ],
+   "sourceImages": [],
+   "definitionSource": "https://www.crossfit.com/cf/faq?q=wod/hero",
+   "time": {
+    "typicalMin": 18,
+    "rangeMin": 15,
+    "rangeMax": 21,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 18,
+      "high": 21,
+      "url": "https://przilla.app/wod/tommy-v"
+     },
+     {
+      "low": 15,
+      "high": 20,
+      "url": "https://kreidebuch.de/en/benchmarks/tommyv"
      }
     ]
    }
