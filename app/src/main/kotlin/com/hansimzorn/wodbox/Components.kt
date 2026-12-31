@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
 @DrawableRes
-private fun equipmentIcon(id: String): Int = when (id) {
+fun equipmentIcon(id: String): Int = when (id) {
     "barbell" -> R.drawable.eq_barbell
     "dumbbells" -> R.drawable.eq_dumbbells
     "kettlebell" -> R.drawable.eq_kettlebell

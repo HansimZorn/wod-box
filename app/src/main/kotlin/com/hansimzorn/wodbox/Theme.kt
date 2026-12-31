@@ -29,7 +29,7 @@ private val LightColors = lightColorScheme(
     outlineVariant = Color(0xFFC3CBD0),
 )
 
-private val DarkColors = darkColorScheme(
+val DarkColors = darkColorScheme(
     primary = Chalk, onPrimary = Ink,
     background = Rubber, onBackground = Chalk,
     surface = Rubber, onSurface = Chalk,
@@ -64,10 +64,10 @@ private fun condensed(size: Int, lineHeight: Int, weight: FontWeight) =
 private val WodTypography = Typography(
     // Name des WODs
     displaySmall = condensed(44, 46, FontWeight.Bold),
-    // Workout-Text, aus zwei Metern lesbar
-    headlineLarge = condensed(32, 36, FontWeight.Normal),
-    // Gewichte und Blocküberschriften
-    headlineSmall = condensed(24, 28, FontWeight.Bold),
+    // Workout-Text, kompakt: das ganze WOD auf einen Blick
+    headlineMedium = condensed(18, 25, FontWeight.Normal),
+    // Abschnitte unter dem Workout
+    headlineSmall = condensed(20, 26, FontWeight.Bold),
     // Name in der Liste
     titleLarge = condensed(24, 28, FontWeight.Bold),
     bodyLarge = TextStyle(fontSize = 17.sp, lineHeight = 24.sp),

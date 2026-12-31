@@ -6,8 +6,6 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -17,6 +15,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -59,6 +58,13 @@ class AppTest {
     }
 
     @Test
+    @Config(qualifiers = "w360dp-h680dp-xhdpi")
+    fun `auch ein langes Workout passt ohne Scrollen auf den Bildschirm`() {
+        open("Lupo")
+        rule.onNodeWithText("1967\u00A0m Row").assertIsDisplayed()
+    }
+
+    @Test
     fun `System-Zurueck fuehrt vom Workout zur Liste`() {
         open("Bert")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
@@ -77,7 +83,7 @@ class AppTest {
     @Test
     fun `Workout zeigt Gewichte Spanne Quelle Equipment und Hinweis`() {
         open("Andi")
-        rule.onAllNodesWithText("29/20 kg (65/45 lb)").onFirst().assertIsDisplayed()
+        rule.onNodeWithText("100 Hang Power Snatch 29/20\u00A0kg (65/45\u00A0lb)").assertIsDisplayed()
         listOf(
             "Spanne 21–40 Min.",
             "21:00–24:15 Min., przilla.app",
