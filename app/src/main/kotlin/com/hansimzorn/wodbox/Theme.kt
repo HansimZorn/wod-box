@@ -64,6 +64,8 @@ private fun condensed(size: Int, lineHeight: Int, weight: FontWeight) =
 private val WodTypography = Typography(
     // Name des WODs
     displaySmall = condensed(44, 46, FontWeight.Bold),
+    // Workout-Text im laufenden Timer, aus zwei Metern lesbar
+    headlineLarge = condensed(32, 38, FontWeight.Normal),
     // Workout-Text, kompakt: das ganze WOD auf einen Blick
     headlineMedium = condensed(18, 25, FontWeight.Normal),
     // Abschnitte unter dem Workout

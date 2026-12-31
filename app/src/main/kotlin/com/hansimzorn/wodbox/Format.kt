@@ -16,15 +16,17 @@ enum class TimeBucket(val maxMin: Double, val short: String, val label: String) 
 
 private fun Double.isWhole() = this % 1.0 == 0.0
 
-private fun clock(minutes: Double): String {
-    val seconds = (minutes * 60).roundToInt()
-    return "%d:%02d".format(seconds / 60, seconds % 60)
-}
+fun clockLabel(seconds: Int): String =
+    if (seconds < 3600) "%d:%02d".format(seconds / 60, seconds % 60)
+    else "%d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60)
+
+/** 400 oder 1,5 */
+fun numberLabel(value: Double) = if (value.isWhole()) value.toInt().toString() else value.toString().replace('.', ',')
 
 /** „16–24 Min.“; sobald ein Wert Bruchteile hat, beide als m:ss. */
 fun rangeLabel(low: Double, high: Double): String {
     val whole = low.isWhole() && high.isWhole()
-    val format: (Double) -> String = { if (whole) it.toInt().toString() else clock(it) }
+    val format: (Double) -> String = { if (whole) it.toInt().toString() else clockLabel((it * 60).roundToInt()) }
     return if (low == high) "${format(low)} Min." else "${format(low)}–${format(high)} Min."
 }
 
@@ -34,7 +36,7 @@ fun WodTime.label() = (if (isApproximate) "ca. " else "") + rangeLabel(typicalMi
 
 fun Item.amountLabel(): String {
     if (amount == null) return ""
-    val number = if (amount.isWhole()) amount.toInt().toString() else amount.toString().replace('.', ',')
+    val number = numberLabel(amount)
     return when (unit) {
         Item.Unit.REPS -> number
         Item.Unit.METERS -> "$number m"

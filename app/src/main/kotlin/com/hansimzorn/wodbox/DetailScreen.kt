@@ -4,6 +4,7 @@ import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,10 +21,16 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -53,39 +60,99 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 /** Immer weiß auf dunklem Hintergrund, unabhängig vom Hell- oder Dunkelmodus. */
 @Composable
-fun DetailScreen(wod: Wod, equipment: List<Equipment>, onBack: () -> Unit) {
-    val names = equipment.associate { it.id to it.name }
+fun WodSurface(wod: Wod, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     LightStatusBarIcons()
     MaterialTheme(DarkColors, typography = MaterialTheme.typography) {
-        Surface(Modifier.fillMaxSize().wodBackdrop(wod), color = Color.Transparent, contentColor = Color.White) {
-            Column(
-                Modifier
-                    .verticalScroll(rememberScrollState())
-                    .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .padding(bottom = 24.dp),
-            ) {
-                Row(
-                    Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
+        Surface(modifier.fillMaxSize().wodBackdrop(wod), color = Color.Transparent, contentColor = Color.White, content = content)
+    }
+}
+
+@Composable
+fun DetailScreen(
+    wod: Wod,
+    equipment: List<Equipment>,
+    user: UserState,
+    onBack: () -> Unit,
+    onFavorite: (Boolean) -> Unit,
+    onStart: () -> Unit,
+    onDeleteResult: (WorkoutResult) -> Unit,
+    onCopy: () -> Unit,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val names = equipment.associate { it.id to it.name }
+    val results = user.results.filter { it.wodId == wod.id }
+    WodSurface(wod) {
+        Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing)) {
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
+                Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 8.dp)) {
                     IconButton(onBack) { Icon(painterResource(R.drawable.ic_back), "Zurück") }
+                    Spacer(Modifier.weight(1f))
+                    FavoriteButton(wod.id in user.favorites, onFavorite, Modifier.padding(end = 8.dp))
                     TimePlate(wod.time)
                 }
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     Poster(wod)
                     wod.note?.let { Section("Hinweis") { Body(it) } }
+                    if (results.isNotEmpty()) Section("Meine Ergebnisse") { Results(results, onDeleteResult) }
                     Section("Equipment") {
                         if (wod.equipment.isEmpty()) Body("Kein Equipment nötig")
                         wod.equipment.forEach { EquipmentLine(it, names.getValue(it)) }
                         wod.optionalEquipment.forEach { EquipmentLine(it, "${names.getValue(it)} (optional)") }
                     }
-                    Section("Dauer") { TimeDetails(wod) }
+                    Section("Dauer") { TimeDetails(wod, results.count { it.seconds != null }) }
+                    Spacer(Modifier.height(24.dp))
+                    OutlinedButton(onCopy) { Text("Als eigenes WOD kopieren") }
+                    if (wod.category == Category.CUSTOM) OwnWodActions(results.size, onEdit, onDelete)
                 }
             }
+            Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { BigButton("Starten", onClick = onStart) }
         }
+    }
+}
+
+@Composable
+private fun OwnWodActions(resultCount: Int, onEdit: () -> Unit, onDelete: () -> Unit) {
+    var askDelete by rememberSaveable { mutableStateOf(false) }
+    OutlinedButton(onEdit) { Text("Bearbeiten") }
+    OutlinedButton({ askDelete = true }) { Text("WOD löschen") }
+    if (askDelete) {
+        ConfirmDialog(
+            if (resultCount == 0) "Dieses WOD löschen?" else "Dieses WOD und $resultCount gespeicherte Ergebnisse löschen?",
+            "Löschen", onDelete, onDismiss = { askDelete = false },
+        )
+    }
+}
+
+private val dateFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+
+@Composable
+private fun Results(results: List<WorkoutResult>, onDelete: (WorkoutResult) -> Unit) {
+    val best = results.best()!!
+    Text(
+        (if (best.seconds != null) "Bestzeit " else "Bestes Ergebnis ") + best.score() + if (best.rx) "" else ", skaliert",
+        style = MaterialTheme.typography.titleLarge,
+    )
+    var deleting by remember { mutableStateOf<WorkoutResult?>(null) }
+    results.forEach { result ->
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                val date = LocalDate.parse(result.date).format(dateFormat)
+                Body("$date: ${result.score()}, ${if (result.rx) "Rx" else "skaliert"}")
+                if (result.note.isNotEmpty()) Text(result.note, style = MaterialTheme.typography.bodyMedium)
+            }
+            IconButton({ deleting = result }) {
+                Icon(painterResource(R.drawable.ic_delete), "Ergebnis ${result.score()} löschen")
+            }
+        }
+    }
+    deleting?.let {
+        ConfirmDialog("Ergebnis ${it.score()} löschen?", "Löschen", { onDelete(it) }, onDismiss = { deleting = null })
     }
 }
 
@@ -177,7 +244,9 @@ private fun ItemLine(block: Block, item: Item) = Text(
         append(if (amount.isEmpty()) item.movement else " ${item.movement}")
         item.rx?.let {
             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(" ${it.metric.unbroken()}") }
-            withStyle(SpanStyle(MaterialTheme.colorScheme.onSurfaceVariant, 14.sp)) { append(" (${it.original.unbroken()})") }
+            if (it.original != it.metric) {
+                withStyle(SpanStyle(MaterialTheme.colorScheme.onSurfaceVariant, 14.sp)) { append(" (${it.original.unbroken()})") }
+            }
         }
     },
     textAlign = TextAlign.Center,
@@ -185,10 +254,11 @@ private fun ItemLine(block: Block, item: Item) = Text(
 )
 
 @Composable
-private fun TimeDetails(wod: Wod) {
+private fun TimeDetails(wod: Wod, ownTimes: Int) {
     val time = wod.time
     Body(
-        when (time.basis) {
+        if (ownTimes > 0 && wod.durationMin == null) "${time.label()}, dein Median aus $ownTimes ${if (ownTimes == 1) "Zeit" else "Zeiten"}"
+        else when (time.basis) {
             TimeBasis.FIXED -> "${time.label()}, fest vorgegeben"
             TimeBasis.BENCHMARK -> "${time.label()}, aus Vergleichswerten"
             TimeBasis.ESTIMATE -> "${time.label()}, geschätzt"

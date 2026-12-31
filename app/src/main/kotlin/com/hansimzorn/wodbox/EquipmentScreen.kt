@@ -71,7 +71,7 @@ fun EquipmentScreen(catalog: Catalog, current: Set<String>?, onDone: (Set<String
             Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).heightIn(min = 56.dp),
         ) {
             Text(
-                "${catalog.search(Filter(), chosen).size} WODs anzeigen",
+                "${catalog.search(Filter(), UserState(chosen)).size} WODs anzeigen",
                 style = MaterialTheme.typography.titleLarge,
             )
         }

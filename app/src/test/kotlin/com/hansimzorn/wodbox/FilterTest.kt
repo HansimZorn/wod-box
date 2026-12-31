@@ -15,7 +15,7 @@ class FilterTest {
     private val catalog = testCatalog.copy(wods = testCatalog.wods.filter { it.id in firstEdition })
 
     private fun hits(vararg equipment: String, filter: Filter = Filter()) =
-        catalog.search(filter, equipment.toSet())
+        catalog.search(filter, UserState(equipment.toSet()))
 
     private fun names(vararg equipment: String, filter: Filter = Filter()) =
         hits(*equipment, filter = filter).map { it.wod.name }
@@ -108,14 +108,14 @@ class FilterTest {
     @Test
     fun `Schuld ist jeder Filter dessen Wegfall Treffer bringt`() {
         // Über 45 Minuten braucht jedes WOD Equipment; ohne Equipment bleiben kürzere übrig.
-        val blame = catalog.blame(Filter(times = setOf(OVER_45)), emptySet())
+        val blame = catalog.blame(Filter(times = setOf(OVER_45)), UserState(emptySet()))
         assertEquals(mapOf(Facet.EQUIPMENT to 4, Facet.TIME to 4), blame)
     }
 
     @Test
     fun `Schuld bleibt leer wenn erst mehrere Filter zusammen weichen muessen`() {
         val filter = Filter(query = "gibt es nicht", times = setOf(OVER_45), participants = setOf(2))
-        assertEquals(emptyMap<Facet, Int>(), catalog.blame(filter, emptySet()))
+        assertEquals(emptyMap<Facet, Int>(), catalog.blame(filter, UserState(emptySet())))
     }
 
     @Test

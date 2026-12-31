@@ -14,6 +14,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -30,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -41,6 +44,9 @@ import androidx.compose.ui.unit.sp
 
 private fun <T> Set<T>.toggle(value: T) = if (value in this) this - value else this + value
 
+private fun Filter.mine() =
+    setOfNotNull(Facet.FAVORITES.takeIf { favoritesOnly }, Facet.NEVER_DONE.takeIf { neverDone })
+
 /** Equipment und Zeit, immer sichtbar. */
 @Composable
 fun MainFilters(
@@ -49,21 +55,25 @@ fun MainFilters(
     filter: Filter,
     onFilter: (Filter) -> Unit,
     onEditEquipment: () -> Unit,
+    onCreate: () -> Unit,
 ) = Column {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clickable(onClickLabel = "Equipment ändern", role = Role.Button, onClick = onEditEquipment)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text("Mein Equipment", style = MaterialTheme.typography.titleLarge)
-        val mine = catalog.equipment.filter { it.id in myEquipment }
-        if (mine.isEmpty()) {
-            Text("Nichts, nur WODs ohne Equipment", style = MaterialTheme.typography.bodyLarge)
-        } else {
-            EquipmentIcons(mine)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(
+            Modifier
+                .weight(1f)
+                .clickable(onClickLabel = "Equipment ändern", role = Role.Button, onClick = onEditEquipment)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text("Mein Equipment", style = MaterialTheme.typography.titleLarge)
+            val mine = catalog.equipment.filter { it.id in myEquipment }
+            if (mine.isEmpty()) {
+                Text("Nichts, nur WODs ohne Equipment", style = MaterialTheme.typography.bodyLarge)
+            } else {
+                EquipmentIcons(mine)
+            }
         }
+        IconButton(onCreate, Modifier.padding(end = 4.dp)) { Icon(painterResource(R.drawable.ic_add), "Eigenes WOD anlegen") }
     }
     FlowRow(
         Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
@@ -122,7 +132,7 @@ fun MoreFilters(filter: Filter, onFilter: (Filter) -> Unit) = Column(Modifier.pa
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
     )
-    val active = listOf(filter.focus, filter.types, filter.categories, filter.participants).count { it.isNotEmpty() }
+    val active = listOf(filter.focus, filter.types, filter.categories, filter.participants, filter.mine()).count { it.isNotEmpty() }
     FlowRow(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -156,11 +166,14 @@ fun MoreFilters(filter: Filter, onFilter: (Filter) -> Unit) = Column(Modifier.pa
         ChipGroup("Personen", listOf(1, 2), { if (it == 1) "allein" else "zu zweit" }, filter.participants) {
             onFilter(filter.copy(participants = it))
         }
+        ChipGroup("Meine", listOf(Facet.FAVORITES, Facet.NEVER_DONE), Facet::label, filter.mine()) {
+            onFilter(filter.copy(favoritesOnly = Facet.FAVORITES in it, neverDone = Facet.NEVER_DONE in it))
+        }
     }
 }
 
 @Composable
-private fun <T> ChipGroup(
+fun <T> ChipGroup(
     title: String,
     options: List<T>,
     label: (T) -> String,

@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,6 +60,25 @@ fun EquipmentIcons(equipment: List<Equipment>) = FlowRow(
 ) {
     equipment.forEach { EquipmentIcon(it.id, it.name) }
 }
+
+@Composable
+fun FavoriteButton(favorite: Boolean, onToggle: (Boolean) -> Unit, modifier: Modifier = Modifier) =
+    IconToggleButton(favorite, onToggle, modifier) {
+        Icon(painterResource(if (favorite) R.drawable.ic_star else R.drawable.ic_star_outline), "Favorit")
+    }
+
+@Composable
+fun ConfirmDialog(question: String, confirm: String, onConfirm: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(question) },
+    confirmButton = {
+        TextButton({
+            onDismiss()
+            onConfirm()
+        }) { Text(confirm) }
+    },
+    dismissButton = { TextButton(onDismiss) { Text("Zurück") } },
+)
 
 fun Modifier.plate(plate: Plate, edge: Color) = drawBehind {
     val r = size.minDimension / 2

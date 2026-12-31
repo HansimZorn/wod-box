@@ -47,24 +47,27 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ListScreen(
     catalog: Catalog,
-    myEquipment: Set<String>,
+    user: UserState,
     filter: Filter,
     state: LazyListState,
     onFilter: (Filter) -> Unit,
     onEditEquipment: () -> Unit,
+    onCreate: () -> Unit,
+    onFavorite: (Wod, Boolean) -> Unit,
     onOpen: (Wod) -> Unit,
 ) {
-    val hits = remember(filter, myEquipment) { catalog.search(filter, myEquipment) }
+    val hits = remember(catalog, filter, user) { catalog.search(filter, user) }
     val bottomInset = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom).asPaddingValues()
 
     val mainFilters = @Composable {
         MainFilters(
-            catalog, myEquipment, filter,
+            catalog, user.equipment, filter,
             onFilter = {
                 state.requestScrollToItem(0)
                 onFilter(it)
             },
             onEditEquipment,
+            onCreate,
         )
     }
 
@@ -79,10 +82,15 @@ fun ListScreen(
             header()
             ResultHeader(hits.size, filter.sort, onSort = { onFilter(filter.copy(sort = it)) })
             HorizontalDivider()
-            if (hits.isEmpty()) NoHits(catalog.blame(filter, myEquipment), filter, onFilter, onEditEquipment)
+            if (hits.isEmpty()) NoHits(catalog.blame(filter, user), filter, onFilter, onEditEquipment)
         }
         items(hits, key = { it.wod.id }) { hit ->
-            WodRow(hit, catalog.equipment, onClick = { onOpen(hit.wod) })
+            WodRow(
+                hit, catalog.equipment,
+                favorite = hit.wod.id in user.favorites,
+                onFavorite = { onFavorite(hit.wod, it) },
+                onClick = { onOpen(hit.wod) },
+            )
             HorizontalDivider()
         }
     }
@@ -167,10 +175,16 @@ private fun NoHits(
 }
 
 @Composable
-private fun WodRow(hit: Hit, equipment: List<Equipment>, onClick: () -> Unit) {
+private fun WodRow(
+    hit: Hit,
+    equipment: List<Equipment>,
+    favorite: Boolean,
+    onFavorite: (Boolean) -> Unit,
+    onClick: () -> Unit,
+) {
     val wod = hit.wod
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 16.dp, end = 4.dp, top = 12.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -188,5 +202,6 @@ private fun WodRow(hit: Hit, equipment: List<Equipment>, onClick: () -> Unit) {
                 Text("Statt ${it.name}: ${it.substitute}", style = MaterialTheme.typography.bodyMedium)
             }
         }
+        FavoriteButton(favorite, onFavorite)
     }
 }

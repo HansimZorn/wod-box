@@ -94,6 +94,7 @@ enum class Category(val label: String) {
     @SerialName("girl") GIRL("Girl"),
     @SerialName("benchmark") BENCHMARK("Benchmark"),
     @SerialName("travel") TRAVEL("Travel"),
+    @SerialName("custom") CUSTOM("Eigene"),
 }
 
 @Serializable
@@ -106,6 +107,6 @@ enum class Focus(val label: String) {
 }
 
 // Felder ohne Verwendung in der App (sourceImages, Versionen) werden überlesen.
-private val catalogJson = Json { ignoreUnknownKeys = true }
+val wodJson = Json { ignoreUnknownKeys = true }
 
-fun parseCatalog(json: String): Catalog = catalogJson.decodeFromString(json)
+fun parseCatalog(json: String): Catalog = wodJson.decodeFromString(json)
