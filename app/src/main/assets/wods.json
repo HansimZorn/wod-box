@@ -1,0 +1,2766 @@
+{
+ "schemaVersion": 1,
+ "catalogVersion": 1,
+ "rxOrder": "Männer/Frauen",
+ "equipment": [
+  {
+   "id": "barbell",
+   "name": "Langhantel + Scheiben",
+   "substitute": "Kurzhanteln"
+  },
+  {
+   "id": "dumbbells",
+   "name": "Kurzhanteln",
+   "substitute": "Kettlebells"
+  },
+  {
+   "id": "kettlebell",
+   "name": "Kettlebell",
+   "substitute": "Kurzhantel"
+  },
+  {
+   "id": "pullup_bar",
+   "name": "Klimmzugstange",
+   "substitute": "Ring Rows oder vorgebeugtes Rudern"
+  },
+  {
+   "id": "box",
+   "name": "Box",
+   "substitute": "Step-ups auf stabile Stufe oder Squat Jumps"
+  },
+  {
+   "id": "rings",
+   "name": "Ringe",
+   "substitute": "normale Push-ups"
+  },
+  {
+   "id": "ghd",
+   "name": "GHD / Rückenstrecker",
+   "substitute": "AbMat-Sit-ups bzw. Supermans"
+  },
+  {
+   "id": "rower",
+   "name": "Rudergerät",
+   "substitute": "gleiche Distanz laufen"
+  },
+  {
+   "id": "wallball",
+   "name": "Medizinball / Wall Ball",
+   "substitute": "leichte Thruster mit Kurzhantel"
+  },
+  {
+   "id": "jump_rope",
+   "name": "Springseil",
+   "substitute": "Jumping Jacks"
+  },
+  {
+   "id": "running",
+   "name": "Laufstrecke / Laufband",
+   "substitute": "Rudern oder Shuttle Runs"
+  },
+  {
+   "id": "vest",
+   "name": "Gewichtsweste",
+   "substitute": "ohne Weste (skaliert)"
+  }
+ ],
+ "wods": [
+  {
+   "id": "andi",
+   "name": "Andi",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Hang Power Snatch",
+       "rx": {
+        "original": "65/45 lb",
+        "metric": "29/20 kg"
+       }
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Push Press",
+       "rx": {
+        "original": "65/45 lb",
+        "metric": "29/20 kg"
+       }
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Sumo Deadlift High Pull",
+       "rx": {
+        "original": "65/45 lb",
+        "metric": "29/20 kg"
+       }
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Front Squat",
+       "rx": {
+        "original": "65/45 lb",
+        "metric": "29/20 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft"
+   ],
+   "sourceImages": [
+    "Screenshot_2023-12-16-21-08-29-423_org.mozilla.firefox-edit.jpg"
+   ],
+   "note": "Eine Zeitquelle rechnet mit 75/55 lb statt 65/45 lb.",
+   "time": {
+    "typicalMin": 28,
+    "rangeMin": 21,
+    "rangeMax": 40,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 21,
+      "high": 24.25,
+      "url": "https://przilla.app/wod/andi"
+     },
+     {
+      "low": 25,
+      "high": 40,
+      "url": "https://homewodrx.com/workouts/andi"
+     }
+    ]
+   }
+  },
+  {
+   "id": "angie",
+   "name": "Angie",
+   "category": "girl",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Sit-up"
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "core"
+   ],
+   "sourceImages": [
+    "Screenshot_20221116_221053.jpg"
+   ],
+   "time": {
+    "typicalMin": 19,
+    "rangeMin": 16,
+    "rangeMax": 24,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 17.75,
+      "high": 20.75,
+      "url": "https://przilla.app/wod/angie"
+     },
+     {
+      "low": 18,
+      "high": 24,
+      "url": "https://kreidebuch.de/en/benchmarks/angie"
+     },
+     {
+      "low": 16,
+      "high": 20,
+      "url": "https://wodwiz.com/benchmarks/angie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bad-karma",
+   "name": "Bad Karma",
+   "category": "benchmark",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Barbell Curl",
+       "rx": {
+        "original": "45/35 lb",
+        "metric": "20/15 kg"
+       }
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1.5/1 pood",
+        "metric": "24/16 kg"
+       }
+      },
+      {
+       "amount": 40,
+       "unit": "reps",
+       "movement": "Barbell Curl",
+       "rx": {
+        "original": "45/35 lb",
+        "metric": "20/15 kg"
+       }
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1.5/1 pood",
+        "metric": "24/16 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Barbell Curl",
+       "rx": {
+        "original": "45/35 lb",
+        "metric": "20/15 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1.5/1 pood",
+        "metric": "24/16 kg"
+       }
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Barbell Curl",
+       "rx": {
+        "original": "45/35 lb",
+        "metric": "20/15 kg"
+       }
+      },
+      {
+       "amount": 40,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1.5/1 pood",
+        "metric": "24/16 kg"
+       }
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Barbell Curl",
+       "rx": {
+        "original": "45/35 lb",
+        "metric": "20/15 kg"
+       }
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1.5/1 pood",
+        "metric": "24/16 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "kettlebell"
+   ],
+   "focus": [
+    "oberkoerper"
+   ],
+   "sourceImages": [
+    "Screenshot_20260122-185604.Firefox.png"
+   ],
+   "note": "Kettlebell-Gewicht im Screenshot abgeschnitten, von WODwell ergänzt: 1.5/1 pood.",
+   "time": {
+    "typicalMin": 21,
+    "rangeMin": 20,
+    "rangeMax": 22,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 20,
+      "high": 22,
+      "url": "https://przilla.app/wod/bad-karma"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bert",
+   "name": "Bert",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 150,
+       "unit": "reps",
+       "movement": "Walking Lunge"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 200,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 150,
+       "unit": "reps",
+       "movement": "Walking Lunge"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Burpee"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running"
+   ],
+   "focus": [
+    "cardio",
+    "beine"
+   ],
+   "sourceImages": [
+    "Screenshot_20221013_153549.jpg"
+   ],
+   "time": {
+    "typicalMin": 50,
+    "rangeMin": 49,
+    "rangeMax": 52,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 49,
+      "high": 52,
+      "url": "https://przilla.app/wod/bert"
+     }
+    ]
+   }
+  },
+  {
+   "id": "coe",
+   "name": "Coe",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 10,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Ring Push-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "rings"
+   ],
+   "focus": [
+    "oberkoerper",
+    "beine"
+   ],
+   "sourceImages": [
+    "Screenshot_20190813_172641_com.android.chrome.jpg"
+   ],
+   "note": "Frauengewicht aus Quelle ergänzt.",
+   "time": {
+    "typicalMin": 14,
+    "rangeMin": 10,
+    "rangeMax": 23,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 12,
+      "high": 14,
+      "url": "https://przilla.app/wod/coe"
+     },
+     {
+      "low": 10,
+      "high": 13,
+      "url": "https://kreidebuch.de/en/benchmarks/coe"
+     },
+     {
+      "low": 19,
+      "high": 23,
+      "url": "https://boxrox.com/thruster-wod-challenges-to-destroy-your-weaknesses"
+     },
+     {
+      "low": 12,
+      "high": 20,
+      "url": "https://homewodrx.com/workouts/coe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "danny",
+   "name": "Danny",
+   "category": "hero",
+   "type": "amrap",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Push Press",
+       "rx": {
+        "original": "115/75 lb",
+        "metric": "52/34 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "box",
+    "barbell",
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20190813_172510_com.android.chrome.jpg"
+   ],
+   "durationMin": 20,
+   "typicalScore": "4,8–5,3 Runden",
+   "scoreSource": "https://przilla.app/wod/danny",
+   "note": "Boxhöhe und Frauengewicht aus Quelle ergänzt.",
+   "time": {
+    "typicalMin": 20,
+    "basis": "fixed"
+   }
+  },
+  {
+   "id": "dirty-thirty",
+   "name": "Dirty Thirty",
+   "category": "benchmark",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Jumping Pull-up"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "35/26 lb",
+        "metric": "16/12 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Lunge"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Knees-to-Elbow"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Push Press",
+       "rx": {
+        "original": "45/35 lb",
+        "metric": "20/15 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Back Extension"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Wall Ball Shot",
+       "rx": {
+        "original": "20/14 lb",
+        "metric": "9/6 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Double-Under"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "box",
+    "pullup_bar",
+    "kettlebell",
+    "barbell",
+    "ghd",
+    "wallball",
+    "jump_rope"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20230201_083331.jpg"
+   ],
+   "timeCapMin": 30,
+   "time": {
+    "typicalMin": 19,
+    "rangeMin": 18,
+    "rangeMax": 20,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 18,
+      "high": 20,
+      "url": "https://przilla.app/wod/dirty-thirty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "durante-core-2",
+   "name": "Durante Core 2",
+   "category": "benchmark",
+   "type": "rounds",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Arch Rock"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Arch Up"
+      },
+      {
+       "amount": 10,
+       "unit": "s",
+       "movement": "Arch Hold"
+      },
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Rest"
+      }
+     ]
+    }
+   ],
+   "equipment": [],
+   "focus": [
+    "core"
+   ],
+   "sourceImages": [
+    "Screenshot_20230116_203117.jpg"
+   ],
+   "note": "Screenshot endet nach \"1 minute Rest\".",
+   "time": {
+    "typicalMin": 8,
+    "rangeMin": 7,
+    "rangeMax": 8,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 7,
+      "high": 8,
+      "url": "https://przilla.app/wod/durante-core-2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "erin",
+   "name": "Erin",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Dumbbell Split Clean",
+       "rx": {
+        "original": "40/30 lb je Hantel",
+        "metric": "18/14 kg je Hantel"
+       }
+      },
+      {
+       "amount": 21,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "dumbbells",
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper",
+    "kraft"
+   ],
+   "sourceImages": [
+    "Screenshot_20190813_172415_com.android.chrome.jpg"
+   ],
+   "note": "Screenshot: nur \"Dumbbells Cleans\" und 40 lb. Split Clean und Frauengewicht aus Quelle ergänzt.",
+   "time": {
+    "typicalMin": 18,
+    "rangeMin": 13,
+    "rangeMax": 23,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 21,
+      "high": 23,
+      "url": "https://przilla.app/wod/erin"
+     },
+     {
+      "low": 13,
+      "high": 17,
+      "url": "https://kreidebuch.de/en/benchmarks/erin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fat-amy",
+   "name": "Fat Amy",
+   "category": "benchmark",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 40,
+       "unit": "reps",
+       "movement": "Sit-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Lunge"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1.5/1 pood",
+        "metric": "24/16 kg"
+       }
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 10,
+       "unit": "m",
+       "movement": "Bear Crawl"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1.5/1 pood",
+        "metric": "24/16 kg"
+       }
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Lunge"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 40,
+       "unit": "reps",
+       "movement": "Sit-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "focus": [
+    "cardio",
+    "beine"
+   ],
+   "sourceImages": [
+    "Screenshot_20220920_165215.jpg"
+   ],
+   "time": {
+    "typicalMin": 17,
+    "rangeMin": 15,
+    "rangeMax": 18.75,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 16.5,
+      "high": 18.75,
+      "url": "https://przilla.app/wod/fat-amy"
+     },
+     {
+      "low": 15,
+      "high": 17,
+      "url": "https://boxrox.com/10-best-air-squat-wods-for-complete-conditioning-and-great-gains"
+     }
+    ]
+   }
+  },
+  {
+   "id": "filthy-fifty",
+   "name": "Filthy Fifty",
+   "category": "benchmark",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Jumping Pull-up"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "1/0.75 pood",
+        "metric": "16/12 kg"
+       }
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Walking Lunge"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Knees-to-Elbow"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Push Press",
+       "rx": {
+        "original": "45/35 lb",
+        "metric": "20/15 kg"
+       }
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Back Extension"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Wall Ball Shot",
+       "rx": {
+        "original": "20/14 lb",
+        "metric": "9/6 kg"
+       }
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Double-Under"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "box",
+    "pullup_bar",
+    "kettlebell",
+    "barbell",
+    "ghd",
+    "wallball",
+    "jump_rope"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20230201_080518.jpg",
+    "Screenshot_20230721_201335.jpg"
+   ],
+   "time": {
+    "typicalMin": 26,
+    "rangeMin": 22,
+    "rangeMax": 39,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 22,
+      "high": 24,
+      "url": "https://przilla.app/wod/filthy-fifty"
+     },
+     {
+      "low": 23,
+      "high": 29,
+      "url": "https://kreidebuch.de/en/benchmarks/filthy50"
+     },
+     {
+      "low": 28,
+      "high": 39,
+      "url": "https://musclefitprogram.com/workouts/benchmark-wod/filthy-fifty"
+     },
+     {
+      "low": 22,
+      "high": 28,
+      "url": "https://theworkoutmag.com/training-guide/filthy-fifty-wod-strategy-scaling-guide"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hansen",
+   "name": "Hansen",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "2/1.5 pood",
+        "metric": "32/24 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "GHD Sit-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "kettlebell",
+    "ghd"
+   ],
+   "focus": [
+    "core",
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20190813_172558_com.android.chrome.jpg"
+   ],
+   "note": "Kettlebell-Gewicht steht nicht im Screenshot, aus Quelle ergänzt.",
+   "time": {
+    "typicalMin": 32,
+    "rangeMin": 27,
+    "rangeMax": 50,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 30,
+      "high": 33,
+      "url": "https://przilla.app/wod/hansen"
+     },
+     {
+      "low": 27,
+      "high": 33,
+      "url": "https://kreidebuch.de/en/benchmarks/hansen"
+     },
+     {
+      "low": 30,
+      "high": 50,
+      "url": "https://homewodrx.com/workouts/hansen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hotshots-19",
+   "name": "Hotshots 19",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 6,
+     "items": [
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 19,
+       "unit": "reps",
+       "movement": "Power Clean",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "amount": 7,
+       "unit": "reps",
+       "movement": "Strict Pull-up"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "pullup_bar",
+    "running"
+   ],
+   "focus": [
+    "kraft",
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20221020_140324.jpg",
+    "Screenshot_20221025_135907.jpg"
+   ],
+   "time": {
+    "typicalMin": 32,
+    "rangeMin": 24,
+    "rangeMax": 52,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 50,
+      "high": 52,
+      "url": "https://przilla.app/wod/hotshots-19"
+     },
+     {
+      "low": 30,
+      "high": 34,
+      "url": "https://boxrox.com/pull-up-wods/4"
+     },
+     {
+      "low": 24,
+      "high": 31,
+      "url": "https://musclefitprogram.com/workouts/hero-wod/hotshots-19"
+     }
+    ]
+   }
+  },
+  {
+   "id": "iron-ranger",
+   "name": "Iron Ranger",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 22,
+       "unit": "s",
+       "movement": "Schweigeminute (22 s)"
+      },
+      {
+       "amount": 94,
+       "unit": "reps",
+       "movement": "Goblet Squat",
+       "rx": {
+        "original": "2/1.5 pood",
+        "metric": "32/24 kg"
+       }
+      },
+      {
+       "amount": 94,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 94,
+       "unit": "reps",
+       "movement": "Sit-up"
+      },
+      {
+       "amount": 94,
+       "unit": "reps",
+       "movement": "Russian Kettlebell Swing",
+       "rx": {
+        "original": "2/1.5 pood",
+        "metric": "32/24 kg"
+       }
+      },
+      {
+       "amount": 22,
+       "unit": "reps",
+       "movement": "Burpee"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "focus": [
+    "beine",
+    "core"
+   ],
+   "sourceImages": [
+    "Screenshot_20221216_085148.jpg"
+   ],
+   "time": {
+    "typicalMin": 19,
+    "rangeMin": 18,
+    "rangeMax": 20,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 18,
+      "high": 20,
+      "url": "https://przilla.app/wod/iron-ranger"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loredo",
+   "name": "Loredo",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 6,
+     "items": [
+      {
+       "amount": 24,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 24,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 24,
+       "unit": "reps",
+       "movement": "Walking Lunge"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running"
+   ],
+   "focus": [
+    "beine",
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20221013_153420.jpg"
+   ],
+   "time": {
+    "typicalMin": 27,
+    "rangeMin": 24,
+    "rangeMax": 36,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 26,
+      "high": 28,
+      "url": "https://przilla.app/wod/loredo"
+     },
+     {
+      "low": 24,
+      "high": 29,
+      "url": "https://kreidebuch.de/en/benchmarks/loredo"
+     },
+     {
+      "low": 25,
+      "high": 36,
+      "url": "https://wodbase.com/workouts/loredo"
+     },
+     {
+      "low": 24,
+      "high": 24,
+      "url": "https://personalrecordsapp.com/exercise/loredo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lupo",
+   "name": "Lupo",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "label": "Cash-In",
+     "items": [
+      {
+       "amount": 1943,
+       "unit": "m",
+       "movement": "Row"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Wall Ball Shot",
+       "rx": {
+        "original": "20/14 lb",
+        "metric": "9/6 kg"
+       }
+      },
+      {
+       "amount": 90,
+       "unit": "reps",
+       "movement": "Deadlift",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "amount": 80,
+       "unit": "reps",
+       "movement": "Hand Release Push-up"
+      },
+      {
+       "amount": 70,
+       "unit": "reps",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "amount": 60,
+       "unit": "reps",
+       "movement": "Toes-to-Bar"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 40,
+       "unit": "reps",
+       "movement": "Power Clean",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Push Press",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Weighted Lunge",
+       "rx": {
+        "original": "20/14 lb",
+        "metric": "9/6 kg"
+       }
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "135/95 lb",
+        "metric": "61/43 kg"
+       }
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "label": "Cash-Out",
+     "items": [
+      {
+       "amount": 1967,
+       "unit": "m",
+       "movement": "Row"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "rower",
+    "wallball",
+    "barbell",
+    "box",
+    "pullup_bar"
+   ],
+   "focus": [
+    "kraft",
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20221025_135834.jpg"
+   ],
+   "participants": 2,
+   "timeCapMin": 50,
+   "note": "Partner-WOD, immer nur eine Person arbeitet.",
+   "time": {
+    "typicalMin": 33,
+    "rangeMin": 32,
+    "rangeMax": 34,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 32,
+      "high": 34,
+      "url": "https://przilla.app/wod/lupo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mogadishu-mile",
+   "name": "Mogadishu Mile",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 4,
+     "items": [
+      {
+       "amount": 19,
+       "unit": "reps",
+       "movement": "Kettlebell Ground-to-Overhead",
+       "rx": {
+        "original": "53/35 lb",
+        "metric": "24/16 kg"
+       }
+      },
+      {
+       "amount": 19,
+       "unit": "reps",
+       "movement": "Kettlebell Front Squat",
+       "rx": {
+        "original": "53/35 lb",
+        "metric": "24/16 kg"
+       }
+      },
+      {
+       "amount": 19,
+       "unit": "reps",
+       "movement": "Kettlebell Push-up (je Hand)"
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Kettlebell Run",
+       "rx": {
+        "original": "53/35 lb",
+        "metric": "24/16 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "kettlebell",
+    "running"
+   ],
+   "focus": [
+    "kraft",
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20260217-132057.Firefox.png"
+   ],
+   "note": "Bei Verlust des Kontakts zur Kettlebell beginnt die Runde neu.",
+   "time": {
+    "typicalMin": 33,
+    "rangeMin": 31,
+    "rangeMax": 35,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 31,
+      "high": 35,
+      "url": "https://przilla.app/wod/mogadishu-mile"
+     }
+    ]
+   }
+  },
+  {
+   "id": "omar",
+   "name": "Omar",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Bar-Facing Burpee"
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 25,
+       "unit": "reps",
+       "movement": "Bar-Facing Burpee"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "95/65 lb",
+        "metric": "43/29 kg"
+       }
+      },
+      {
+       "amount": 35,
+       "unit": "reps",
+       "movement": "Bar-Facing Burpee"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "cardio",
+    "beine"
+   ],
+   "sourceImages": [
+    "Screenshot_20221110_140901.jpg"
+   ],
+   "time": {
+    "typicalMin": 14,
+    "rangeMin": 13.25,
+    "rangeMax": 14.75,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 13.25,
+      "high": 14.75,
+      "url": "https://przilla.app/wod/omar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "palmer-keith",
+   "name": "Palmer",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "label": "Buy-In",
+     "items": [
+      {
+       "amount": 800,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    },
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 30,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "label": "Buy-Out",
+     "items": [
+      {
+       "amount": 800,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20230803_191714.jpg"
+   ],
+   "optionalEquipment": [
+    "vest"
+   ],
+   "note": "Keine Zeit im Netz gefunden, Schätzung. Nicht mit dem Team-WOD \"Palmer\" (The Grinder) verwechseln.",
+   "time": {
+    "typicalMin": 32,
+    "rangeMin": 28,
+    "rangeMax": 36,
+    "basis": "estimate",
+    "confidence": "low",
+    "sources": []
+   }
+  },
+  {
+   "id": "rene",
+   "name": "René",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 7,
+     "items": [
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 21,
+       "unit": "reps",
+       "movement": "Walking Lunge"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 9,
+       "unit": "reps",
+       "movement": "Burpee"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio",
+    "beine"
+   ],
+   "sourceImages": [
+    "Screenshot_20221020_140428.jpg"
+   ],
+   "optionalEquipment": [
+    "vest"
+   ],
+   "time": {
+    "typicalMin": 33,
+    "rangeMin": 22,
+    "rangeMax": 50,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 22,
+      "high": 24,
+      "url": "https://przilla.app/wod/rene"
+     },
+     {
+      "low": 35,
+      "high": 50,
+      "url": "https://homewodrx.com/workouts/rene"
+     }
+    ]
+   }
+  },
+  {
+   "id": "riley",
+   "name": "Riley",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 1.5,
+       "unit": "mile",
+       "movement": "Run"
+      },
+      {
+       "amount": 150,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 1.5,
+       "unit": "mile",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20200212_120829_com.android.chrome.jpg"
+   ],
+   "optionalEquipment": [
+    "vest"
+   ],
+   "note": "1,5 Meilen = 2,4 km. Eine Zeitquelle rechnet ohne Weste.",
+   "time": {
+    "typicalMin": 54,
+    "rangeMin": 40,
+    "rangeMax": 63,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 55,
+      "high": 63,
+      "url": "https://przilla.app/wod/riley"
+     },
+     {
+      "low": 40,
+      "high": 60,
+      "url": "https://homewodrx.com/workouts/riley"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roy",
+   "name": "Roy",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Deadlift",
+       "rx": {
+        "original": "225/155 lb",
+        "metric": "102/70 kg"
+       }
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "amount": 25,
+       "unit": "reps",
+       "movement": "Pull-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell",
+    "box",
+    "pullup_bar"
+   ],
+   "focus": [
+    "kraft",
+    "oberkoerper"
+   ],
+   "sourceImages": [
+    "IMG_20210613_210453.jpg"
+   ],
+   "time": {
+    "typicalMin": 22,
+    "rangeMin": 19,
+    "rangeMax": 31,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 28,
+      "high": 31,
+      "url": "https://przilla.app/wod/roy"
+     },
+     {
+      "low": 19,
+      "high": 24,
+      "url": "https://kreidebuch.de/en/benchmarks/roy"
+     },
+     {
+      "low": 20,
+      "high": 25,
+      "url": "https://nonstopcrossfit.com/wod/roy-workout"
+     }
+    ]
+   }
+  },
+  {
+   "id": "small",
+   "name": "Small",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 3,
+     "items": [
+      {
+       "amount": 1000,
+       "unit": "m",
+       "movement": "Row"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "amount": 800,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "rower",
+    "box",
+    "running"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20190813_172114_com.android.chrome.jpg"
+   ],
+   "note": "Boxhöhe steht nicht im Screenshot, Standardwert ergänzt.",
+   "time": {
+    "typicalMin": 42,
+    "rangeMin": 39,
+    "rangeMax": 70,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 60,
+      "high": 70,
+      "url": "https://przilla.app/wod/small"
+     },
+     {
+      "low": 39,
+      "high": 46,
+      "url": "https://kreidebuch.de/en/benchmarks/small"
+     },
+     {
+      "low": 42,
+      "high": 42,
+      "url": "https://personalrecordsapp.com/exercise/small"
+     }
+    ]
+   }
+  },
+  {
+   "id": "suffer-in-place",
+   "name": "Suffer in Place",
+   "category": "travel",
+   "type": "amrap",
+   "blocks": [
+    {
+     "rounds": 6,
+     "items": [
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Plank Hold / Push-up"
+      },
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Wall Sit Hold / Jumping Squat"
+      },
+      {
+       "amount": 60,
+       "unit": "s",
+       "movement": "Handstand Hold / Hollow Rock"
+      }
+     ]
+    }
+   ],
+   "equipment": [],
+   "focus": [
+    "core",
+    "oberkoerper"
+   ],
+   "sourceImages": [
+    "Screenshot_20230116_203147.jpg"
+   ],
+   "durationMin": 18,
+   "participants": 2,
+   "typicalScore": "5,2–5,6 Runden",
+   "scoreSource": "https://przilla.app/wod/suffer-in-place",
+   "note": "Eine Person hält, die andere arbeitet. Wechsel nach jeder 3-Minuten-Runde. Braucht eine freie Wand.",
+   "time": {
+    "typicalMin": 18,
+    "basis": "fixed"
+   }
+  },
+  {
+   "id": "super-legs",
+   "name": "Super Legs",
+   "category": "travel",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Alternating Lunge"
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Alternating Split Squat Jump"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Squat Jump"
+      }
+     ]
+    }
+   ],
+   "equipment": [],
+   "focus": [
+    "beine"
+   ],
+   "sourceImages": [
+    "Screenshot_2023-12-24-12-27-07-862_org.mozilla.firefox-edit.jpg"
+   ],
+   "time": {
+    "typicalMin": 16,
+    "rangeMin": 15,
+    "rangeMax": 16.5,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 15,
+      "high": 16.5,
+      "url": "https://przilla.app/wod/super-legs"
+     }
+    ]
+   }
+  },
+  {
+   "id": "the-payne-train",
+   "name": "The Payne Train",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 300,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    },
+    {
+     "rounds": 5,
+     "label": "Cindy",
+     "items": [
+      {
+       "amount": 5,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 300,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    },
+    {
+     "rounds": 4,
+     "label": "Cindy",
+     "items": [
+      {
+       "amount": 5,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 300,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    },
+    {
+     "rounds": 3,
+     "label": "Cindy",
+     "items": [
+      {
+       "amount": 5,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 300,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    },
+    {
+     "rounds": 2,
+     "label": "Cindy",
+     "items": [
+      {
+       "amount": 5,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 300,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "label": "Cindy",
+     "items": [
+      {
+       "amount": 5,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 300,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running",
+    "pullup_bar"
+   ],
+   "focus": [
+    "cardio",
+    "oberkoerper"
+   ],
+   "sourceImages": [
+    "Screenshot_20230727_184210.jpg"
+   ],
+   "note": "Fußnote im Screenshot abgeschnitten, von WODwell ergänzt: 1 Runde Cindy = 5 Pull-ups, 10 Push-ups, 15 Air Squats.",
+   "time": {
+    "typicalMin": 29,
+    "rangeMin": 26,
+    "rangeMax": 30,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 26,
+      "high": 29,
+      "url": "https://przilla.app/wod/the-payne-train"
+     },
+     {
+      "low": 30,
+      "high": 30,
+      "url": "https://personalrecordsapp.com/exercise/the-payne-train"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tommy-mac",
+   "name": "Tommy Mac",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 2,
+     "items": [
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Thruster",
+       "rx": {
+        "original": "115/75 lb",
+        "metric": "52/34 kg"
+       }
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Power Snatch",
+       "rx": {
+        "original": "115/75 lb",
+        "metric": "52/34 kg"
+       }
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Push Jerk",
+       "rx": {
+        "original": "115/75 lb",
+        "metric": "52/34 kg"
+       }
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Hang Squat Clean",
+       "rx": {
+        "original": "115/75 lb",
+        "metric": "52/34 kg"
+       }
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 12,
+       "unit": "reps",
+       "movement": "Overhead Squat",
+       "rx": {
+        "original": "115/75 lb",
+        "metric": "52/34 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "focus": [
+    "kraft",
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20221018_195045.jpg"
+   ],
+   "note": "Zweite Zeitquelle: drei Einzelzeiten (13:36, 17:32, 26:30 Rx) von WODwell.",
+   "time": {
+    "typicalMin": 16,
+    "rangeMin": 11,
+    "rangeMax": 26.5,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 11,
+      "high": 12,
+      "url": "https://przilla.app/wod/tommy-mac"
+     },
+     {
+      "low": 13.6,
+      "high": 26.5,
+      "url": "https://wodwell.com/wod/tommy-mac/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "weaver",
+   "name": "Weaver",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 4,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "L-Pull-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Chest-to-Bar Pull-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 20,
+       "unit": "reps",
+       "movement": "Pull-up"
+      },
+      {
+       "amount": 15,
+       "unit": "reps",
+       "movement": "Push-up"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "focus": [
+    "oberkoerper"
+   ],
+   "sourceImages": [
+    "Screenshot_20230113_214010.jpg"
+   ],
+   "time": {
+    "typicalMin": 48,
+    "rangeMin": 45,
+    "rangeMax": 50,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 45,
+      "high": 50,
+      "url": "https://przilla.app/wod/weaver"
+     }
+    ]
+   }
+  },
+  {
+   "id": "webby",
+   "name": "Webby",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "label": "Cash-In",
+     "items": [
+      {
+       "amount": 2013,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    },
+    {
+     "rounds": 3,
+     "items": [
+      {
+       "amount": 26,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 26,
+       "unit": "reps",
+       "movement": "Sit-up"
+      },
+      {
+       "amount": 26,
+       "unit": "reps",
+       "movement": "Air Squat"
+      },
+      {
+       "amount": 26,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 26,
+       "unit": "reps",
+       "movement": "Lunge"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "label": "Cash-Out",
+     "items": [
+      {
+       "amount": 2013,
+       "unit": "m",
+       "movement": "Run"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "running"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20230803_191342.jpg"
+   ],
+   "optionalEquipment": [
+    "vest"
+   ],
+   "time": {
+    "typicalMin": 47,
+    "rangeMin": 45.5,
+    "rangeMax": 48.5,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 45.5,
+      "high": 48.5,
+      "url": "https://przilla.app/wod/webby"
+     }
+    ]
+   }
+  },
+  {
+   "id": "whitten",
+   "name": "Whitten",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 5,
+     "items": [
+      {
+       "amount": 22,
+       "unit": "reps",
+       "movement": "Kettlebell Swing",
+       "rx": {
+        "original": "2/1.5 pood",
+        "metric": "32/24 kg"
+       }
+      },
+      {
+       "amount": 22,
+       "unit": "reps",
+       "movement": "Box Jump",
+       "rx": {
+        "original": "24/20 in",
+        "metric": "60/50 cm"
+       }
+      },
+      {
+       "amount": 400,
+       "unit": "m",
+       "movement": "Run"
+      },
+      {
+       "amount": 22,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 22,
+       "unit": "reps",
+       "movement": "Wall Ball Shot",
+       "rx": {
+        "original": "20/14 lb",
+        "metric": "9/6 kg"
+       }
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    "kettlebell",
+    "box",
+    "running",
+    "wallball"
+   ],
+   "focus": [
+    "cardio"
+   ],
+   "sourceImages": [
+    "Screenshot_20230208_190314.jpg"
+   ],
+   "note": "Wall-Ball-Ziel 10/9 ft (3,05/2,75 m).",
+   "time": {
+    "typicalMin": 41,
+    "rangeMin": 34,
+    "rangeMax": 60,
+    "basis": "benchmark",
+    "confidence": "medium",
+    "sources": [
+     {
+      "low": 42,
+      "high": 46,
+      "url": "https://przilla.app/wod/whitten"
+     },
+     {
+      "low": 35,
+      "high": 41,
+      "url": "https://kreidebuch.de/en/benchmarks/whitten"
+     },
+     {
+      "low": 45,
+      "high": 60,
+      "url": "https://wodbase.com/workouts/whitten"
+     },
+     {
+      "low": 34,
+      "high": 34,
+      "url": "https://personalrecordsapp.com/exercise/whitten"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zachary-tellier",
+   "name": "Zachary Tellier",
+   "category": "hero",
+   "type": "for_time",
+   "blocks": [
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 25,
+       "unit": "reps",
+       "movement": "Push-up"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 25,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Lunge"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 25,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Lunge"
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Sit-up"
+      }
+     ]
+    },
+    {
+     "rounds": 1,
+     "items": [
+      {
+       "amount": 10,
+       "unit": "reps",
+       "movement": "Burpee"
+      },
+      {
+       "amount": 25,
+       "unit": "reps",
+       "movement": "Push-up"
+      },
+      {
+       "amount": 50,
+       "unit": "reps",
+       "movement": "Lunge"
+      },
+      {
+       "amount": 100,
+       "unit": "reps",
+       "movement": "Sit-up"
+      },
+      {
+       "amount": 150,
+       "unit": "reps",
+       "movement": "Air Squat"
+      }
+     ]
+    }
+   ],
+   "equipment": [],
+   "focus": [
+    "cardio",
+    "core",
+    "beine"
+   ],
+   "sourceImages": [
+    "Screenshot_20220927_150303.jpg"
+   ],
+   "time": {
+    "typicalMin": 30,
+    "rangeMin": 28,
+    "rangeMax": 31,
+    "basis": "benchmark",
+    "confidence": "low",
+    "sources": [
+     {
+      "low": 28,
+      "high": 31,
+      "url": "https://przilla.app/wod/zachary-tellier"
+     }
+    ]
+   }
+  }
+ ]
+}

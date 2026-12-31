@@ -1,0 +1,46 @@
+package com.hansimzorn.wodbox
+
+import kotlin.math.roundToInt
+
+enum class TimeBucket(val maxMin: Double) {
+    UP_TO_10(10.0),
+    UP_TO_20(20.0),
+    UP_TO_30(30.0),
+    UP_TO_45(45.0),
+    OVER_45(Double.MAX_VALUE);
+
+    companion object {
+        fun of(minutes: Double) = entries.first { minutes <= it.maxMin }
+    }
+}
+
+private fun Double.isWhole() = this % 1.0 == 0.0
+
+private fun clock(minutes: Double): String {
+    val seconds = (minutes * 60).roundToInt()
+    return "%d:%02d".format(seconds / 60, seconds % 60)
+}
+
+/** „16–24 Min.“; sobald ein Wert Bruchteile hat, beide als m:ss. */
+fun rangeLabel(low: Double, high: Double): String {
+    val whole = low.isWhole() && high.isWhole()
+    val format: (Double) -> String = { if (whole) it.toInt().toString() else clock(it) }
+    return if (low == high) "${format(low)} Min." else "${format(low)}–${format(high)} Min."
+}
+
+val WodTime.isApproximate get() = confidence == Confidence.LOW
+
+fun WodTime.label() = (if (isApproximate) "ca. " else "") + rangeLabel(typicalMin, typicalMin)
+
+fun Item.amountLabel(): String {
+    val number = if (amount.isWhole()) amount.toInt().toString() else amount.toString().replace('.', ',')
+    return when (unit) {
+        Item.Unit.REPS -> number
+        Item.Unit.METERS -> "$number m"
+        Item.Unit.SECONDS -> "$number s"
+        Item.Unit.MILES -> if (amount == 1.0) "1 Meile" else "$number Meilen"
+    }
+}
+
+fun Block.heading(): String? =
+    listOfNotNull(label, "$rounds Runden".takeIf { rounds > 1 }).joinToString(", ").ifEmpty { null }

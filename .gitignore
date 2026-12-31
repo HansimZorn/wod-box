@@ -1,0 +1,24 @@
+# Schlüssel und Zugangsdaten: niemals einchecken
+*.jks
+*.keystore
+*.p12
+*.pem
+*.base64
+keystore.properties
+secrets.properties
+.env*
+
+# Bilder aus der Quellensammlung
+Screenshot_*
+IMG_*
+
+# Build und IDE
+local.properties
+.gradle/
+.kotlin/
+build/
+.idea/
+*.iml
+*.apk
+*.aab
+.DS_Store
