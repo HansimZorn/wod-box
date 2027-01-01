@@ -47,7 +47,6 @@ import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
@@ -174,22 +173,11 @@ private fun RunningControls(
     wod: Wod, run: TimerRun, leadIn: Boolean, modifier: Modifier, onChange: (TimerRun?) -> Unit,
 ) = Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
     // Groß genug, um es aus zwei Metern zu lesen
-    Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-        wod.blocks.forEach { block ->
-            block.heading()?.let {
-                Text(
-                    it,
-                    Modifier.padding(top = 12.dp),
-                    style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
-                )
-            }
-            block.items.forEach { item ->
-                Text(
-                    listOfNotNull(block.line(item), item.rx?.metric).joinToString(" "),
-                    style = MaterialTheme.typography.headlineLarge,
-                )
-            }
-        }
+    Column(
+        Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        WorkoutText(wod, MaterialTheme.typography.headlineLarge, showOriginalWeights = false)
     }
     if (leadIn) {
         BigButton("Abbrechen", primary = false) { onChange(null) }

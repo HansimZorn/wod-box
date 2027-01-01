@@ -52,9 +52,9 @@ class FormatTest {
     }
 
     @Test
-    fun `Uebungszeile mit Menge Schema oder Maximum`() {
-        assertEquals("20 Pull-up", wod("candy").blocks[0].let { it.line(it.items[0]) })
-        assertEquals("Thruster", wod("fran").blocks[0].let { it.line(it.items[0]) })
-        assertEquals("Max. Pull-up", wod("nicole").blocks[0].let { it.line(it.items[1]) })
+    fun `Menge aus der Uebung dem Schema oder als Maximum`() {
+        assertEquals("20", wod("candy").blocks[0].let { it.amountOf(it.items[0]) })
+        assertEquals("", wod("fran").blocks[0].let { it.amountOf(it.items[0]) })
+        assertEquals("Max.", wod("nicole").blocks[0].let { it.amountOf(it.items[1]) })
     }
 }

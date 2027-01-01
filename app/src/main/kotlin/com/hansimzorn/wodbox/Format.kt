@@ -49,5 +49,3 @@ fun Block.heading(): String? =
     listOfNotNull(label, repScheme, "$rounds Runden".takeIf { rounds > 1 }).joinToString(", ").ifEmpty { null }
 
 fun Block.amountOf(item: Item) = if (item.amount == null && repScheme == null) "Max." else item.amountLabel()
-
-fun Block.line(item: Item) = "${amountOf(item)} ${item.movement}".trim()

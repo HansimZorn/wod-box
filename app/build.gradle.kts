@@ -11,7 +11,7 @@ room3 {
 }
 
 // Die GitHub Action setzt die Version aus dem Tag: v1.2.0 wird 1.2.0 und versionCode 10200.
-val appVersion = providers.gradleProperty("appVersion").getOrElse("0.5.0")
+val appVersion = providers.gradleProperty("appVersion").getOrElse("0.5.1")
 val (major, minor, patch) = appVersion.split('.').map { it.toInt() }
 require(minor < 100 && patch < 100) { "Version $appVersion passt nicht in den versionCode" }
 

@@ -206,7 +206,7 @@ class TrainingTest {
         type("Übung", "Burpee")
         tap("Speichern")
         awaitText("Garage")
-        rule.onNodeWithText("50 Burpee").assertIsDisplayed()
+        rule.onNodeWithText("Burpee").assertIsDisplayed()
 
         tap("Bearbeiten")
         type("Name", "Garage 2")

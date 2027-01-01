@@ -52,12 +52,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import java.time.LocalDate
@@ -204,17 +202,8 @@ private fun Poster(wod: Wod) = Column(Modifier.fillMaxWidth(), horizontalAlignme
         style = MaterialTheme.typography.displaySmall,
     )
     Text(wod.summary(), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
-    wod.blocks.forEach { block ->
-        Spacer(Modifier.height(14.dp))
-        block.heading()?.let {
-            Text(
-                it,
-                Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-            )
-        }
-        block.items.forEach { ItemLine(block, it) }
-    }
+    Spacer(Modifier.height(14.dp))
+    WorkoutText(wod, MaterialTheme.typography.headlineMedium, showOriginalWeights = true)
     if (wod.blocks.any { block -> block.items.any { it.rx != null } }) {
         Text(
             "Gewichte und Höhen: Männer/Frauen",
@@ -232,26 +221,6 @@ private fun Wod.summary() = listOfNotNull(
     timeCapMin?.let { "Zeitlimit $it Min." },
     "zu zweit".takeIf { participants == 2 },
 ).joinToString(", ")
-
-/** Zahl und Einheit bleiben beim Umbruch zusammen. */
-private fun String.unbroken() = replace(' ', '\u00A0')
-
-@Composable
-private fun ItemLine(block: Block, item: Item) = Text(
-    buildAnnotatedString {
-        val amount = block.amountOf(item).unbroken()
-        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(amount) }
-        append(if (amount.isEmpty()) item.movement else " ${item.movement}")
-        item.rx?.let {
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(" ${it.metric.unbroken()}") }
-            if (it.original != it.metric) {
-                withStyle(SpanStyle(MaterialTheme.colorScheme.onSurfaceVariant, 14.sp)) { append(" (${it.original.unbroken()})") }
-            }
-        }
-    },
-    textAlign = TextAlign.Center,
-    style = MaterialTheme.typography.headlineMedium,
-)
 
 @Composable
 private fun TimeDetails(wod: Wod, ownTimes: Int) {

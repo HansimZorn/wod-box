@@ -61,7 +61,7 @@ class AppTest {
     @Config(qualifiers = "w360dp-h680dp-xhdpi")
     fun `auch ein langes Workout passt ohne Scrollen auf den Bildschirm`() {
         open("Lupo")
-        rule.onNodeWithText("1967\u00A0m Row").assertIsDisplayed()
+        rule.onNodeWithText("1967\u00A0m").assertIsDisplayed()
     }
 
     @Test
@@ -83,7 +83,7 @@ class AppTest {
     @Test
     fun `Workout zeigt Gewichte Spanne Quelle Equipment und Hinweis`() {
         open("Andi")
-        rule.onNodeWithText("100 Hang Power Snatch 29/20\u00A0kg (65/45\u00A0lb)").assertIsDisplayed()
+        rule.onNodeWithText("Hang Power Snatch 29/20\u00A0kg (65/45\u00A0lb)").assertIsDisplayed()
         listOf(
             "Spanne 21–40 Min.",
             "21:00–24:15 Min., przilla.app",
